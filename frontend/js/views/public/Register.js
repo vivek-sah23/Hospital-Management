@@ -11,7 +11,7 @@ export default {
     const f = reactive({ full_name: '', username: '', password: '', confirm_password: '', age: null, gender: null, phone: '', email: '' })
     const err = reactive({}); const busy = ref(false)
     const strength = computed(() => { const p = f.password; return !p ? 0 : [p.length >= 6, p.length >= 10, /[A-Z]/.test(p) && /[a-z]/.test(p), /\d|[^\w]/.test(p)].filter(Boolean).length })
-    const strengthColor = computed(() => ['#ef4444', '#ef4444', '#f59e0b', '#22c55e', '#14b8a6'][strength.value])
+    const strengthColor = computed(() => ['#ef4444', '#ef4444', '#f59e0b', '#22c55e', '#4f46e5'][strength.value])
     function validate() {
       Object.keys(err).forEach((k) => delete err[k])
       if (f.full_name.trim().length < 2) err.full_name = 'Enter your full name.'
