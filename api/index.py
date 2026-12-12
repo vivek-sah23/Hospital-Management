@@ -1,6 +1,7 @@
 """Vercel entry point.
 
-Vercel runs the Flask app as a serverless function. Only /tmp is writable there,
+Vercel serves frontend/ from its CDN and runs this Flask app as a serverless
+function for /api only (see vercel.json). Only /tmp is writable there,
 so the live demo keeps its SQLite database in /tmp and fills it with demo data on
 a cold start. Data resets whenever the function restarts.
 """
