@@ -162,8 +162,12 @@ export default {
     </section>
 
     <footer class="lp-foot py-4 mt-4">
-      <div class="container d-flex flex-column flex-sm-row gap-2 justify-content-between align-items-center small text-secondary">
-        <app-logo></app-logo><span>Hospital Management System · {{ year }}</span>
+      <div class="container d-flex flex-column flex-sm-row gap-3 justify-content-between align-items-center small text-secondary">
+        <app-logo></app-logo>
+        <div class="text-center text-sm-end">
+          <div>Designed &amp; Developed by <span class="fw-semibold text-strong">Vivek</span></div>
+          <div class="xsmall mt-1">&copy; {{ year }} All rights reserved.</div>
+        </div>
       </div>
     </footer>
   </div>`,
