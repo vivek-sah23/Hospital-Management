@@ -17,7 +17,7 @@
 
 <br/>
 
-<!-- LIVE_BADGE -->
+[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-2DD4BF?style=for-the-badge&labelColor=1F1D1B)](https://hospital-management-kappa-eight.vercel.app)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.1-0D9488?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
@@ -45,7 +45,7 @@
 
 > **MediCare HMS** replaces the phone calls and paper registers of a hospital front desk. Patients find a doctor and book a morning or evening slot, doctors record the diagnosis and prescription after each visit, and admins manage people, schedules and reports from one dashboard.
 
-<!-- LIVE_LINE -->
+**Live:** https://hospital-management-kappa-eight.vercel.app (demo data resets from time to time, log in with the demo accounts below)
 
 | The problem | What MediCare does |
 |:---|:---|
@@ -198,7 +198,7 @@ For local emails run a test SMTP server on port 1025 (MailHog, or `python -m aio
 ## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%230D9488&width=22&height=22" alt=""/> Deploy on Vercel
 
 1. New Project > import this repository.
-2. Keep the root directory as `./` and the framework preset as Other. `vercel.json` routes every request to `api/index.py`.
+2. Keep the root directory as `./` and the framework preset as Other. `vercel.json` serves `frontend/` from Vercel's CDN and sends `/api/*` to `api/index.py`, running in the Mumbai region (`bom1`).
 3. Optional: add a `SECRET_KEY` environment variable.
 4. Deploy.
 
@@ -227,7 +227,8 @@ On Vercel the app keeps its SQLite database in `/tmp` and fills it with the demo
 
 <div align="center">
 
+Designed & Developed by **Vivek**<br/>
 © 2026 All rights reserved.<br/>
-Designed & Developed by **Vivek**
+<a href="https://hospital-management-kappa-eight.vercel.app">Live demo</a>
 
 </div>
