@@ -146,7 +146,7 @@ export default {
           </drop-menu>
         </div>
       </header>
-      <main class="content"><router-view v-slot="{ Component, route }"><component :is="Component" :key="route.path" class="fade-in"></component></router-view></main>
+      <main class="content"><router-view v-slot="{ Component, route }"><transition name="page" mode="out-in"><component :is="Component" :key="route.path"></component></transition></router-view></main>
     </div>
   </div>`,
 }
