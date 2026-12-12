@@ -1,0 +1,12 @@
+{
+  "name": "MediCare HMS",
+  "short_name": "MediCare",
+  "description": "Hospital appointments, schedules and treatment history.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#0d9488",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
