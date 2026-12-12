@@ -21,7 +21,6 @@ class Settings:
     redis_url = _env("REDIS_URL", "")  # empty = in-memory cache, jobs run inline
     cache_ttl = int(_env("CACHE_TTL", "300"))
 
-    cors_origins = _env("CORS_ORIGINS", "http://localhost:5173")
     timezone = _env("TIMEZONE", "Asia/Kolkata")
     reminder_hour = int(_env("REMINDER_HOUR", "8"))
 
@@ -36,10 +35,6 @@ class Settings:
     export_dir = Path(_env("EXPORT_DIR", str(BASE_DIR / "exports")))
     admin_username = _env("ADMIN_USERNAME", "admin")
     admin_password = _env("ADMIN_PASSWORD", "admin123")
-
-    @property
-    def cors_list(self) -> list[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
 
 settings = Settings()

@@ -3,7 +3,6 @@ import mimetypes
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
-from flask_cors import CORS
 
 from app import models  # noqa: F401  (register tables)
 from app.core import cache
@@ -32,7 +31,6 @@ def init_db() -> None:
 def create_app() -> Flask:
     app = Flask(__name__)
     app.config["SECRET_KEY"] = settings.secret_key
-    CORS(app, resources={r"/api/*": {"origins": settings.cors_list}})
     Path(settings.export_dir).mkdir(parents=True, exist_ok=True)
 
     from app.routes import admin, auth, common, doctor, patient
