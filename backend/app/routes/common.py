@@ -16,13 +16,13 @@ ANY = ("admin", "doctor", "patient")
 
 def _departments() -> list[dict]:
     s = db()
-    counts = dict(s.execute(
-        select(DoctorProfile.department_id, func.count(DoctorProfile.id))
-        .where(DoctorProfile.is_blacklisted.is_(False)).group_by(DoctorProfile.department_id)
-    ).all())
+    names: dict[int, list[str]] = {}
+    for dep_id, name in s.execute(select(DoctorProfile.department_id, DoctorProfile.full_name)
+                                  .where(DoctorProfile.is_blacklisted.is_(False)).order_by(DoctorProfile.full_name)):
+        names.setdefault(dep_id, []).append(name)
     rows = s.scalars(select(Department).order_by(Department.name)).all()
-    return [DepartmentOut(id=d.id, name=d.name, description=d.description,
-                          doctor_count=counts.get(d.id, 0)).model_dump() for d in rows]
+    return [DepartmentOut(id=d.id, name=d.name, description=d.description, doctor_count=len(names.get(d.id, [])),
+                          doctor_names=names.get(d.id, [])).model_dump() for d in rows]
 
 
 @bp.get("/departments")

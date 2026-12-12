@@ -47,6 +47,7 @@ class DepartmentOut(BaseModel):
     name: str
     description: Optional[str] = None
     doctor_count: int = 0
+    doctor_names: list[str] = []
 
 
 class DoctorOut(BaseModel):
