@@ -1,47 +1,29 @@
-<!-- MEDICARE HMS README | dark-friendly | mobile-first -->
-
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=A5B4FC&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital.">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=4F46E5&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital." alt="MediCare HMS"/>
-</picture>
+<img src="frontend/icon.svg" alt="MediCare logo" width="64" height="64"/>
 
-<br/>
+# MediCare HMS
 
-<p align="center">
-  <b>A hospital management system for admins, doctors and patients</b><br/>
-  <i>Book a slot in seconds, record every visit, and keep the whole history in one place</i>
-  <br/><b>Flask</b> · <b>Vue 3</b> · <b>Bootstrap 5</b> · <b>SQLite</b> · <b>Celery</b>
-</p>
+**A hospital management system for patients, doctors and admins.**<br/>
+Book appointments online, record every visit and manage the hospital from one dashboard.
 
-<br/>
+[![Live demo](https://img.shields.io/badge/Live_demo-medicare--hms-4F46E5?style=flat-square)](https://medicare-hms-5zvd.onrender.com)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
+[![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
+[![Vue](https://img.shields.io/badge/Vue-3.5-42B883?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
 
-[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-818CF8?style=for-the-badge&labelColor=1F1D1B)](https://medicare-hms-5zvd.onrender.com)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
-[![Flask](https://img.shields.io/badge/Flask-3.1-4F46E5?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
-[![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white&labelColor=1F1D1B)](https://getbootstrap.com)
-
-<br/>
-
-<p>
-  <a href="https://medicare-hms-5zvd.onrender.com"><b>Live demo</b></a> &nbsp;•&nbsp;
-  <a href="#-features">Features</a> &nbsp;•&nbsp;
-  <a href="#-tech-stack">Tech Stack</a> &nbsp;•&nbsp;
-  <a href="#-screenshots">Screenshots</a> &nbsp;•&nbsp;
-  <a href="#-getting-started">Getting Started</a>
-</p>
+[Live demo](https://medicare-hms-5zvd.onrender.com) · [Features](#features) · [Tech stack](#tech-stack) · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
 </div>
 
----
+<br/>
 
-## <img src="https://api.iconify.design/lucide/heart-pulse.svg?color=%234F46E5&width=22&height=22" alt=""/> Overview
+<img src="docs/screenshots/landing.png" alt="MediCare landing page" width="100%"/>
 
-**MediCare HMS** brings a hospital's front desk online. Patients find a doctor and book a slot, doctors record each visit, and admins manage people, schedules and reports from one dashboard.
+## Live demo
 
-**Live:** https://medicare-hms-5zvd.onrender.com
+**https://medicare-hms-5zvd.onrender.com**
 
 | Role | Username | Password |
 |:---|:---|:---|
@@ -49,80 +31,83 @@
 | Doctor | `dr.aarav` | `doctor123` |
 | Patient | `rahul` | `patient123` |
 
-> Hosted on a free plan: the first visit after a quiet spell can take about a minute, and demo data resets on restart.
+The demo runs on a free plan. The first visit after a quiet period can take about a minute, and the demo data resets on each restart.
 
-<div align="center">
-  <img src="docs/screenshots/landing.png" alt="MediCare landing page" width="100%"/>
-</div>
+## Features
 
----
+**Patients**
+- Search doctors by name, specialization, department or free day
+- Book, reschedule or cancel a morning (8 AM to 12 PM) or evening (4 PM to 9 PM) slot in the next 7 days
+- Pay for completed visits with a demo card or UPI form
+- See every diagnosis, prescription and note in a timeline, and export it as CSV
 
-## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%234F46E5&width=22&height=22" alt=""/> Features
+**Doctors**
+- See today's and upcoming visits
+- Record diagnosis, prescription, notes and the next visit date
+- Open or close slots for the next 7 days
+- View the full history of their patients and a monthly activity report
 
-| Role | Highlights |
-|:---|:---|
-| **Patient** | Search doctors by name, specialty, department or free day · book, reschedule or cancel a morning or evening slot · pay completed visits (demo card or UPI) · treatment timeline · CSV export |
-| **Doctor** | Today's and upcoming visits · record diagnosis, prescription and notes · set availability for the next 7 days · patient history · monthly activity report |
-| **Admin** | Live stats and charts · manage, blacklist or remove doctors and patients · global search · cancel appointments · run scheduled jobs on demand |
+**Admins**
+- Dashboard with live numbers and charts
+- Add, edit, blacklist or remove doctors and patients
+- Search across doctors, patients and appointments
+- Cancel appointments and run the reminder and report jobs on demand
 
-Also: daily reminders and monthly reports (Celery), light and dark mode, responsive layout, installable as an app (PWA), and validation in the browser and on the server.
+**Across the app:** light and dark mode, a responsive layout, installable as an app (PWA), and validation in the browser and on the server.
 
----
-
-## <img src="https://api.iconify.design/lucide/layers.svg?color=%234F46E5&width=22&height=22" alt=""/> Tech Stack
+## Tech stack
 
 | Layer | Tech |
 |:---|:---|
-| Backend | **Flask 3**, SQLAlchemy 2, Pydantic 2, JWT auth |
-| Frontend | **Vue 3** single-file components (`.vue`) and **Vue Router 4** from a CDN, compiled in the browser by [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader). No npm, no build step |
+| Backend | Flask 3, SQLAlchemy 2, Pydantic 2, JWT authentication |
+| Frontend | Vue 3 single-file components (`.vue`) and Vue Router 4, loaded from a CDN and compiled in the browser by [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader). No npm and no build step |
 | UI | Bootstrap 5, Bootstrap Icons, Chart.js |
-| Data | SQLite |
-| Jobs | Celery and Redis (optional, jobs run inline without Redis) |
-| Hosting | Render, Gunicorn |
+| Database | SQLite |
+| Hosting | Render with Gunicorn |
 
----
-
-## <img src="https://api.iconify.design/lucide/image.svg?color=%234F46E5&width=22&height=22" alt=""/> Screenshots
+## Screenshots
 
 | Patient dashboard | Booking a slot |
 |:---:|:---:|
-| <img src="docs/screenshots/patient-dark.png" alt="Patient dashboard" width="100%"/> | <img src="docs/screenshots/booking.png" alt="Booking" width="100%"/> |
+| <img src="docs/screenshots/patient-dark.png" alt="Patient dashboard" width="100%"/> | <img src="docs/screenshots/booking.png" alt="Booking a slot" width="100%"/> |
 | **Admin overview** | **Doctor consultation** |
-| <img src="docs/screenshots/admin-dark.png" alt="Admin overview" width="100%"/> | <img src="docs/screenshots/consultation.png" alt="Consultation" width="100%"/> |
+| <img src="docs/screenshots/admin-dark.png" alt="Admin overview" width="100%"/> | <img src="docs/screenshots/consultation.png" alt="Doctor consultation" width="100%"/> |
 
----
+## Getting started
 
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%234F46E5&width=22&height=22" alt=""/> Getting Started
-
-Requires **Python 3.11+**.
+Requires Python 3.11 or newer.
 
 ```bash
 cd backend
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m scripts.seed_demo      # demo doctors, patients and visits
+python -m scripts.seed_demo      # adds demo doctors, patients and visits
 python -m app.main               # http://localhost:5000
 ```
 
-Flask serves both the API and the Vue frontend. Run the tests with `pytest -q`.
+Flask serves both the API and the frontend, so there is only one server to run. Run the tests with `pytest -q`.
 
-For background jobs, set `REDIS_URL` in `backend/.env` and start `celery -A app.worker worker` and `celery -A app.worker beat`.
+### Scheduled jobs (optional)
 
-### Project structure
+Daily visit reminders and monthly doctor reports can run on a schedule with Celery and Redis. Set `REDIS_URL` in `backend/.env`, then start `celery -A app.worker worker` and `celery -A app.worker beat`. Without Redis, admins run these jobs from the dashboard. Emails need SMTP settings (`MAIL_*`) and Google Chat reminders need `GCHAT_WEBHOOK_URL`, as shown in `backend/.env.example`.
+
+## Project structure
 
 ```
 backend/
-  app/          Flask app: models, routes, services, Celery worker
-  scripts/      demo data seeder
-  tests/        API tests
+  app/        models, API routes, services and the Celery worker
+  scripts/    demo data seeder
+  tests/      API tests
 frontend/
-  index.html    loads Vue, Vue Router, Bootstrap and vue3-sfc-loader from the CDN
-  css/          design system (light and dark)
-  src/          main.js, App.vue, router.js, components/*.vue, views/**/*.vue, lib/
+  index.html  loads Vue, Vue Router, Bootstrap, Chart.js and vue3-sfc-loader
+  css/        design system for light and dark mode
+  src/        main.js, App.vue, router.js, components/, views/, lib/
+docs/
+  screenshots/
 ```
 
----
+<br/>
 
 <div align="center">
 
