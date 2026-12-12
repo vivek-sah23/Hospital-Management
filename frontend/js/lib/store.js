@@ -1,6 +1,6 @@
 // App-wide state: logged-in user, theme and toasts. Plain Vue reactivity, no extra libraries.
-import { reactive, watch } from 'vue'
-import { api, setUnauthorizedHandler, token } from './api'
+const { reactive, watch } = Vue
+import { api, setUnauthorizedHandler, token } from './api.js'
 
 export const auth = reactive({ user: null, ready: false })
 
