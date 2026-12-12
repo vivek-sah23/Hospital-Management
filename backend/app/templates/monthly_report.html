@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Monthly activity report</title></head>
+<body style="margin:0;background:#f4f7fb;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#0f172a">
+<table width="100%" cellpadding="0" cellspacing="0" style="padding:24px 0"><tr><td align="center">
+<table width="640" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0">
+  <tr><td style="background:#0d9488;color:#fff;padding:24px 28px">
+    <div style="font-size:13px;opacity:.85">MediCare HMS</div>
+    <div style="font-size:22px;font-weight:600;margin-top:4px">Monthly activity report, {{ month_label }}</div>
+    <div style="font-size:14px;margin-top:4px">Dr. {{ doctor.full_name }} &middot; {{ doctor.specialization }}</div>
+  </td></tr>
+  <tr><td style="padding:20px 28px">
+    <table width="100%" cellpadding="0" cellspacing="0"><tr>
+      {% for label, value in summary %}
+      <td style="padding:12px;background:#f1f5f9;border-radius:8px;text-align:center">
+        <div style="font-size:22px;font-weight:700">{{ value }}</div>
+        <div style="font-size:12px;color:#475569">{{ label }}</div>
+      </td>{% if not loop.last %}<td width="8"></td>{% endif %}
+      {% endfor %}
+    </tr></table>
+  </td></tr>
+  <tr><td style="padding:0 28px 24px">
+    {% if appointments %}
+    <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px">
+      <tr style="background:#f8fafc;color:#475569;text-align:left">
+        <th>Date</th><th>Patient</th><th>Status</th><th>Diagnosis</th><th>Prescription</th>
+      </tr>
+      {% for a in appointments %}
+      <tr style="border-top:1px solid #e2e8f0">
+        <td>{{ a.appointment_date.strftime('%d %b') }}</td>
+        <td>{{ a.patient.full_name }}</td>
+        <td>{{ a.status|capitalize }}</td>
+        <td>{{ a.treatment.diagnosis if a.treatment else '-' }}</td>
+        <td>{{ a.treatment.prescription if a.treatment and a.treatment.prescription else '-' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p style="color:#475569">No appointments last month.</p>
+    {% endif %}
+  </td></tr>
+  <tr><td style="padding:16px 28px;background:#f8fafc;font-size:12px;color:#64748b">This report was generated automatically on the 1st of the month.</td></tr>
+</table></td></tr></table>
+</body></html>
