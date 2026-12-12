@@ -17,7 +17,7 @@
 
 <br/>
 
-<!-- LIVE_BADGE -->
+[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-2DD4BF?style=for-the-badge&labelColor=1F1D1B)](https://medicare-hms-5zvd.onrender.com)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.1-0D9488?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
@@ -45,7 +45,7 @@
 
 > **MediCare HMS** replaces the phone calls and paper registers of a hospital front desk. Patients find a doctor and book a morning or evening slot, doctors record the diagnosis and prescription after each visit, and admins manage people, schedules and reports from one dashboard.
 
-<!-- LIVE_LINE -->
+**Live:** https://medicare-hms-5zvd.onrender.com (free hosting, the first visit after idle can take about a minute to wake up)
 
 | The problem | What MediCare does |
 |:---|:---|
@@ -225,6 +225,7 @@ The repo includes a `render.yaml` Blueprint, so deploying takes a few clicks:
 <div align="center">
 
 Designed & Developed by **Vivek**<br/>
-© 2026 All rights reserved.
+© 2026 All rights reserved.<br/>
+<a href="https://medicare-hms-5zvd.onrender.com">Live demo</a>
 
 </div>
