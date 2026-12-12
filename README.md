@@ -91,7 +91,7 @@
 | Layer | Tech |
 |:---|:---|
 | Backend API | **Flask 3**, SQLAlchemy 2, Pydantic 2, JWT login |
-| Frontend | **Vue 3** (Composition API) and **Vue Router 4**, loaded from a CDN. Every page and widget is a Vue component with `setup()` and a template, plus a custom `v-reveal` directive. No npm and no build step |
+| Frontend | **Vue 3** single-file components (`.vue`) and **Vue Router 4**, all loaded from a CDN. The `.vue` files are compiled in the browser by [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader), so there is no npm and no build step |
 | Styling | **Bootstrap 5** and Bootstrap Icons with a custom light and dark theme |
 | Database | **SQLite**, created automatically from the models |
 | Jobs | **Celery and Redis** (optional, jobs run inline without Redis) |
@@ -134,15 +134,15 @@ Hospital-Management/
 │   ├── tests/                API tests (pytest)
 │   └── requirements.txt
 ├── frontend/
-│   ├── index.html            loads Vue, Vue Router, Bootstrap and Chart.js from the CDN
-│   ├── css/app.css           design system, light and dark theme
-│   ├── js/
-│   │   ├── main.js           creates the Vue app
+│   ├── index.html            loads Vue, Vue Router, Bootstrap, Chart.js and vue3-sfc-loader from the CDN
+│   ├── css/app.css           design system, light and dark theme, animations
+│   ├── src/
+│   │   ├── main.js           creates the Vue app and the v-reveal directive
+│   │   ├── App.vue           root component
 │   │   ├── router.js         pages and role-based route guard
 │   │   ├── lib/              API client, store, formatting helpers
-│   │   ├── components/       layout, dialogs, menus, slot picker, charts
-│   │   └── views/            public, patient, doctor and admin pages
-│   ├── img/                  landing page previews
+│   │   ├── components/       AppShell.vue, AppModal.vue, SlotPicker.vue, BarChart.vue, ...
+│   │   └── views/            public, patient, doctor and admin pages (.vue)
 │   └── sw.js, manifest.webmanifest, icon.svg   installable app
 ├── docs/screenshots/
 └── render.yaml               Render Blueprint (one web service)
