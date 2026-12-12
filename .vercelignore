@@ -1,6 +1,0 @@
-docs
-backend/tests
-backend/instance
-backend/exports
-.venv
-**/__pycache__
