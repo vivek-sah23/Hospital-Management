@@ -26,22 +26,17 @@
         </div>
         <div class="marquee anim-up" style="--i: 4" aria-hidden="true">
           <div class="marquee-track">
-            <span v-for="(c, i) in [...CHIPS, ...CHIPS]" :key="i" class="chip-lg"><span class="chip-ico"><i class="bi" :class="c.icon"></i></span>{{ c.label }}</span>
-          </div>
-          <div class="marquee-track reverse">
-            <span v-for="(c, i) in [...CHIPS2, ...CHIPS2]" :key="i" class="chip-lg"><span class="chip-ico"><i class="bi" :class="c.icon"></i></span>{{ c.label }}</span>
+            <span v-for="(c, i) in [...CHIPS, ...CHIPS]" :key="i" class="strip-item"><i class="bi" :class="c.icon"></i>{{ c.label }}</span>
           </div>
         </div>
       </div>
     </section>
 
     <div class="container">
-      <div class="impact" v-reveal>
-        <div v-for="s in stats" :key="s.l" class="impact-item">
-          <span class="impact-ico"><i class="bi" :class="s.icon"></i></span>
-          <div class="impact-v"><count-up :value="s.v"></count-up></div>
-          <div class="impact-l">{{ s.l }}</div>
-          <div class="impact-h">{{ s.h }}</div>
+      <div class="values" v-reveal>
+        <div v-for="s in stats" :key="s.l" class="value">
+          <i class="bi" :class="s.icon"></i>
+          <div><div class="value-t">{{ s.l }}</div><div class="value-d">{{ s.h }}</div></div>
         </div>
       </div>
     </div>
@@ -145,7 +140,6 @@
 <script>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import AppLogo from '../../components/AppLogo.vue'
-import CountUp from '../../components/CountUp.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import RolePreview from '../../components/landing/RolePreview.vue'
 import { api } from '../../lib/api.js'
@@ -175,7 +169,6 @@ const CHIPS = [
   { icon: 'bi-bar-chart-line', label: 'Live charts' }, { icon: 'bi-shield-check', label: 'Role-based access' },
   { icon: 'bi-phone', label: 'Works on mobile' }, { icon: 'bi-moon-stars', label: 'Dark mode' },
 ]
-const CHIPS2 = CHIPS.slice(5).concat(CHIPS.slice(0, 5))
 const ROLES = {
   patient: { label: 'Patients', icon: 'bi-person-heart', items: ['Search doctors by name, specialization or free day', 'Book, reschedule or cancel appointments', 'Pay for completed visits by card or UPI (demo)', 'See every diagnosis and prescription, export as CSV'] },
   doctor: { label: 'Doctors', icon: 'bi-clipboard2-pulse', items: ["Today's patients and upcoming visits at a glance", 'Record diagnosis, prescription, notes and next visit', 'Open or close slots for the next 7 days', 'Monthly activity report, in the app and by email'] },
@@ -183,7 +176,7 @@ const ROLES = {
 }
 
 export default {
-  components: { AppLogo, CountUp, UserAvatar, RolePreview },
+  components: { AppLogo, UserAvatar, RolePreview },
   setup() {
     const departments = ref([])
     const scrolled = ref(false)
@@ -195,10 +188,10 @@ export default {
     })
     onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     const stats = [
-      { v: '< 30 sec', l: 'To book a visit', h: 'Pick a doctor, pick a slot, done.', icon: 'bi-lightning-charge' },
-      { v: '100%', l: 'Digital records', h: 'Every diagnosis and prescription saved.', icon: 'bi-journal-medical' },
-      { v: '3', l: 'Role-based portals', h: 'Patients, doctors and admins.', icon: 'bi-people' },
-      { v: '0', l: 'Double bookings', h: 'One patient per slot, always.', icon: 'bi-shield-check' },
+      { l: 'Book any time', h: 'Online, from any device, day or night.', icon: 'bi-clock' },
+      { l: 'Morning and evening slots', h: 'See the next 7 days at a glance.', icon: 'bi-calendar-week' },
+      { l: 'Private by role', h: 'Everyone sees only what they need.', icon: 'bi-shield-lock' },
+      { l: 'Reminders built in', h: 'Email or Google Chat on visit day.', icon: 'bi-bell' },
     ]
     // rotating word in the hero pill
     const WORDS = ['Cardiology', 'Neurology', 'Oncology', 'Orthopedics', 'Pediatrics']
@@ -207,7 +200,7 @@ export default {
     onMounted(() => { wordTimer = setInterval(() => { wi = (wi + 1) % WORDS.length; word.value = WORDS[wi] }, 2200) })
     onBeforeUnmount(() => clearInterval(wordTimer))
     const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green', 'tone-accent']
-    return { departments, scrolled, role, stats, word, CHIPS, CHIPS2, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
+    return { departments, scrolled, role, stats, word, CHIPS, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
   },
 }
 </script>
