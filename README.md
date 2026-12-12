@@ -17,7 +17,7 @@
 
 <br/>
 
-[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-818CF8?style=for-the-badge&labelColor=1F1D1B)](https://medicare-hms-5zvd.onrender.com)
+[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-818CF8?style=for-the-badge&labelColor=1F1D1B)](https://medicare-health-hub.onrender.com)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.1-4F46E5?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
@@ -26,7 +26,7 @@
 <br/>
 
 <p>
-  <a href="https://medicare-hms-5zvd.onrender.com"><b>Live demo</b></a> &nbsp;•&nbsp;
+  <a href="https://medicare-health-hub.onrender.com"><b>Live demo</b></a> &nbsp;•&nbsp;
   <a href="#-features">Features</a> &nbsp;•&nbsp;
   <a href="#-tech-stack">Tech Stack</a> &nbsp;•&nbsp;
   <a href="#-screenshots">Screenshots</a> &nbsp;•&nbsp;
@@ -41,7 +41,7 @@
 
 **MediCare HMS** brings a hospital's front desk online. Patients find a doctor and book a slot, doctors record each visit, and admins manage people, schedules and reports from one dashboard.
 
-**Live:** https://medicare-hms-5zvd.onrender.com
+**Live:** https://medicare-health-hub.onrender.com
 
 | Role | Username | Password |
 |:---|:---|:---|
