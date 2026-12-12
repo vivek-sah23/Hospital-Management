@@ -41,35 +41,42 @@
           <h2 class="lp-h2">Everything a small hospital needs</h2>
           <p class="text-2 mb-0">From the first booking to the follow-up visit, every step is online.</p>
         </div>
-        <div class="feature-grid">
-          <div v-for="(f, i) in FEATURES" :key="f.title" v-reveal="(i % 3) * 90">
+        <div class="bento">
+          <div v-for="(f, i) in FEATURES" :key="f.title" class="tile" :class="f.wide ? 'wide' : ''" v-reveal="(i % 3) * 90">
             <span class="ico" :class="f.tone"><i class="bi" :class="f.icon"></i></span>
             <h3>{{ f.title }}</h3>
             <p>{{ f.text }}</p>
+            <div v-if="f.ui === 'toast'" class="tile-ui">
+              <div class="mini-toast"><i class="bi bi-bell-fill"></i><div><b>Reminder: visit today</b><span>Dr. Priya Nair · 4:00 PM - 9:00 PM</span></div></div>
+              <div class="mini-toast later"><i class="bi bi-chat-dots-fill"></i><div><b>Sent to Google Chat</b><span>6 patients reminded at 8:00 AM</span></div></div>
+            </div>
+            <div v-else-if="f.ui === 'chart'" class="tile-ui tile-chart">
+              <div v-for="(v, j) in [3, 5, 2, 6, 4, 7, 5, 8, 6, 9]" :key="j" class="mini-bar" :class="{ up: j > 6 }" :style="{ height: v * 10 + '%', animationDelay: j * 50 + 'ms' }"></div>
+            </div>
+            <div v-else-if="f.ui === 'med'" class="tile-ui"><span class="med-tag"><i class="bi bi-capsule"></i>Aspirin 75 mg · Daily</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="roles" class="lp-section pt-0">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-5" v-reveal>
+      <div class="container lp-narrow">
+        <div class="roles-grid">
+          <div v-reveal>
             <div class="eyebrow">One system, three roles</div>
             <h2 class="lp-h2 mb-3">Made for everyone in the hospital</h2>
             <p class="text-2">Each person gets their own dashboard with only what they need.</p>
             <div class="role-tabs mt-4"><div class="segmented">
               <button v-for="(r, key) in ROLES" :key="key" :class="{ active: role === key }" @click="role = key"><i class="bi" :class="r.icon"></i>{{ r.label }}</button>
             </div></div>
+            <ul class="check-list mt-4">
+              <li v-for="i in ROLES[role].items.slice(0, 3)" :key="role + i"><i class="bi bi-check-circle-fill"></i><span>{{ i }}</span></li>
+            </ul>
           </div>
-          <div class="col-lg-7" v-reveal="120">
-            <div class="panel p-4 p-lg-5">
-              <transition name="modal" mode="out-in">
-                <div :key="role">
-                  <div class="d-flex align-items-center gap-3 mb-4"><span class="ico tone-accent" style="width: 2.75rem; height: 2.75rem; font-size: 1.25rem"><i class="bi" :class="ROLES[role].icon"></i></span><h3 class="h5 mb-0">For {{ ROLES[role].label.toLowerCase() }}</h3></div>
-                  <ul class="check-list"><li v-for="i in ROLES[role].items" :key="i"><i class="bi bi-check-circle-fill"></i><span>{{ i }}</span></li></ul>
-                </div>
-              </transition>
+          <div v-reveal="120">
+            <div class="preview-card">
+              <div class="preview-chrome"><span></span><span></span><span></span><em>{{ ROLES[role].label }} view</em></div>
+              <transition name="swap" mode="out-in"><role-preview :key="role" :role="role"></role-preview></transition>
             </div>
           </div>
         </div>
@@ -92,7 +99,8 @@
           <div class="col-lg-7">
             <router-link v-for="(d, i) in departments" :key="d.id" to="/register" class="dept-link" v-reveal="i * 70">
               <span class="ico" :class="tones[i % tones.length]"><i class="bi" :class="deptIcon(d.name)"></i></span>
-              <div class="flex-grow-1 min-w-0"><div class="fw-semibold text-strong">{{ d.name }}</div><div class="small text-secondary text-truncate">{{ d.description || 'Expert consultation and follow-up care.' }}</div></div>
+              <div class="flex-grow-1 min-w-0"><div class="fw-semibold text-strong">{{ d.name }}</div><div class="small text-secondary">{{ SHORT[d.name] || 'Expert consultation and follow-up care.' }}</div></div>
+              <span class="avatar-stack d-none d-sm-flex"><user-avatar v-for="n in (d.doctor_names || []).slice(0, 3)" :key="n" :name="n" size="1.75rem"></user-avatar></span>
               <span class="small text-secondary num text-nowrap">{{ d.doctor_count }} {{ d.doctor_count === 1 ? 'doctor' : 'doctors' }}</span>
               <i class="bi bi-arrow-right arrow"></i>
             </router-link>
@@ -123,21 +131,31 @@
 </template>
 
 <script>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import AppLogo from '../../components/AppLogo.vue'
 import CountUp from '../../components/CountUp.vue'
+import UserAvatar from '../../components/UserAvatar.vue'
+import RolePreview from '../../components/landing/RolePreview.vue'
 import { api } from '../../lib/api.js'
 import { deptIcon } from '../../lib/format.js'
 import { theme, toggleTheme } from '../../lib/store.js'
 
 const FEATURES = [
   { icon: 'bi-calendar2-check', tone: 'tone-accent', title: 'Book in seconds', text: 'See open morning and evening slots for the next 7 days and book with one click.' },
-  { icon: 'bi-arrow-repeat', tone: 'tone-blue', title: 'Reschedule or cancel', text: 'Plans changed? Move or cancel a visit, and the slot opens up for someone else.' },
-  { icon: 'bi-bell', tone: 'tone-amber', title: 'Daily reminders', text: 'Patients get a reminder by email or Google Chat on the day of their visit.' },
-  { icon: 'bi-journal-medical', tone: 'tone-violet', title: 'Full treatment history', text: 'Diagnosis, prescriptions and notes from every visit, in one timeline.' },
-  { icon: 'bi-filetype-csv', tone: 'tone-green', title: 'Export as CSV', text: 'Download your full history. The file is prepared in the background.' },
-  { icon: 'bi-bar-chart-line', tone: 'tone-red', title: 'Reports and charts', text: 'Monthly activity reports for doctors and live charts for the admin.' },
+  { icon: 'bi-bell', tone: 'tone-amber', title: 'Daily reminders', text: 'Patients get a reminder by email or Google Chat on the day of their visit.', wide: true, ui: 'toast' },
+  { icon: 'bi-bar-chart-line', tone: 'tone-blue', title: 'Reports and charts', text: 'Monthly activity reports for doctors and live charts for the admin.', wide: true, ui: 'chart' },
+  { icon: 'bi-arrow-repeat', tone: 'tone-violet', title: 'Reschedule or cancel', text: 'Plans changed? Move or cancel a visit, and the slot opens up for someone else.' },
+  { icon: 'bi-journal-medical', tone: 'tone-green', title: 'Full treatment history', text: 'Diagnosis, prescriptions and notes from every visit, in one timeline.', ui: 'med' },
+  { icon: 'bi-filetype-csv', tone: 'tone-red', title: 'Export as CSV', text: 'Download your full history. The file is prepared in the background.' },
+  { icon: 'bi-shield-check', tone: 'tone-accent', title: 'Role-based access', text: 'Patients, doctors and admins each see only what they are allowed to.' },
 ]
+const SHORT = {
+  Cardiology: 'Heart and blood vessel care, from checkups to procedures.',
+  Neurology: 'Brain, spine and nerve conditions, including epilepsy.',
+  Oncology: 'Cancer diagnosis, treatment plans and follow-up care.',
+  Orthopedics: 'Bones, joints and sports injuries, surgery to rehab.',
+  Pediatrics: 'Healthcare for infants, children and teenagers.',
+}
 const CHIPS = [
   { icon: 'bi-calendar2-check', label: 'Online booking' }, { icon: 'bi-bell', label: 'Daily reminders' },
   { icon: 'bi-capsule', label: 'Digital prescriptions' }, { icon: 'bi-arrow-repeat', label: 'Easy rescheduling' },
@@ -152,7 +170,7 @@ const ROLES = {
 }
 
 export default {
-  components: { AppLogo, CountUp },
+  components: { AppLogo, CountUp, UserAvatar, RolePreview },
   setup() {
     const departments = ref([])
     const scrolled = ref(false)
@@ -163,13 +181,12 @@ export default {
       try { departments.value = await api.get('/api/departments') } catch { /* the page still works without the API */ }
     })
     onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
-    const doctorTotal = computed(() => departments.value.reduce((n, d) => n + d.doctor_count, 0))
-    const stats = computed(() => [
-      { v: departments.value.length || '5', l: 'Departments' },
-      { v: doctorTotal.value || '8', l: 'Specialists' },
-      { v: '7 days', l: 'Booking window' },
-      { v: '2 slots', l: 'Every day' },
-    ])
+    const stats = [
+      { v: '< 30 sec', l: 'To book a visit' },
+      { v: '100%', l: 'Digital records' },
+      { v: '3', l: 'Role-based portals' },
+      { v: '0', l: 'Double bookings' },
+    ]
     // rotating word in the hero pill
     const WORDS = ['Cardiology', 'Neurology', 'Oncology', 'Orthopedics', 'Pediatrics']
     const word = ref(WORDS[0])
@@ -177,7 +194,7 @@ export default {
     onMounted(() => { wordTimer = setInterval(() => { wi = (wi + 1) % WORDS.length; word.value = WORDS[wi] }, 2200) })
     onBeforeUnmount(() => clearInterval(wordTimer))
     const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green', 'tone-accent']
-    return { departments, scrolled, role, stats, word, CHIPS, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
+    return { departments, scrolled, role, stats, word, CHIPS, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
   },
 }
 </script>
