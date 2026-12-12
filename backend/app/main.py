@@ -1,4 +1,5 @@
-"""MediCare HMS - Flask API."""
+"""MediCare HMS - Flask API. Also serves the Vue frontend from ../frontend."""
+import mimetypes
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
@@ -10,6 +11,12 @@ from app.core.config import settings
 from app.db import Base, SessionLocal
 from app.seed import seed_defaults
 from app.web import ApiError, close_db
+
+# Windows sometimes maps .js to text/plain, which browsers refuse for ES modules.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
 
 def init_db() -> None:
@@ -38,16 +45,15 @@ def create_app() -> Flask:
     def _api_error(e: ApiError):
         return jsonify({"detail": e.message, "field": e.field}), e.status
 
-    # After `npm run build`, Flask also serves the Vue app, so one server is enough.
-    dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
-
+    # The Vue app is plain files (no build step): serve them, and send every other
+    # non-API path to index.html so the Vue router can handle it.
     @app.errorhandler(404)
     def _not_found(_):
-        if not request.path.startswith("/api") and (dist / "index.html").exists():
-            target = dist / request.path.lstrip("/")
-            if request.path != "/" and target.is_file():
-                return send_from_directory(dist, request.path.lstrip("/"))
-            return send_from_directory(dist, "index.html")
+        if not request.path.startswith("/api") and (FRONTEND_DIR / "index.html").exists():
+            rel = request.path.lstrip("/")
+            if rel and (FRONTEND_DIR / rel).is_file():
+                return send_from_directory(FRONTEND_DIR, rel, max_age=0)
+            return send_from_directory(FRONTEND_DIR, "index.html", max_age=0)
         return jsonify({"detail": "Not found."}), 404
 
     @app.errorhandler(405)
