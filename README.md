@@ -3,8 +3,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=2DD4BF&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital.">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=0D9488&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital." alt="MediCare HMS"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=A5B4FC&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital.">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=4F46E5&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital." alt="MediCare HMS"/>
 </picture>
 
 <br/>
@@ -17,9 +17,9 @@
 
 <br/>
 
-[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-2DD4BF?style=for-the-badge&labelColor=1F1D1B)](https://medicare-hms-5zvd.onrender.com)
+[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-818CF8?style=for-the-badge&labelColor=1F1D1B)](https://medicare-hms-5zvd.onrender.com)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
-[![Flask](https://img.shields.io/badge/Flask-3.1-0D9488?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
+[![Flask](https://img.shields.io/badge/Flask-3.1-4F46E5?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white&labelColor=1F1D1B)](https://getbootstrap.com)
 [![Render](https://img.shields.io/badge/Hosting-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white&labelColor=1F1D1B)](https://render.com)
@@ -41,7 +41,7 @@
 
 ---
 
-## <img src="https://api.iconify.design/lucide/heart-pulse.svg?color=%230D9488&width=22&height=22" alt=""/> Overview
+## <img src="https://api.iconify.design/lucide/heart-pulse.svg?color=%234F46E5&width=22&height=22" alt=""/> Overview
 
 > **MediCare HMS** replaces the phone calls and paper registers of a hospital front desk. Patients find a doctor and book a morning or evening slot, doctors record the diagnosis and prescription after each visit, and admins manage people, schedules and reports from one dashboard.
 
@@ -60,7 +60,7 @@
 
 ---
 
-## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%230D9488&width=22&height=22" alt=""/> Key Features
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%234F46E5&width=22&height=22" alt=""/> Key Features
 
 | Role | What they get |
 |:---|:---|
@@ -78,7 +78,7 @@
 
 ### Also included
 
-- Clean SaaS-style interface with **light and dark mode**
+- SaaS-style interface with **light and dark mode**, an indigo and violet palette, smooth page transitions, scroll animations and counting stats
 - Responsive layout with a mobile menu
 - Installable as an app (PWA)
 - Validation in the browser and on the server
@@ -86,12 +86,12 @@
 
 ---
 
-## <img src="https://api.iconify.design/lucide/layers.svg?color=%230D9488&width=22&height=22" alt=""/> Tech Stack
+## <img src="https://api.iconify.design/lucide/layers.svg?color=%234F46E5&width=22&height=22" alt=""/> Tech Stack
 
 | Layer | Tech |
 |:---|:---|
 | Backend API | **Flask 3**, SQLAlchemy 2, Pydantic 2, JWT login |
-| Frontend | **Vue 3** and Vue Router loaded from a CDN. Plain JavaScript modules, no npm and no build step |
+| Frontend | **Vue 3** (Composition API) and **Vue Router 4**, loaded from a CDN. Every page and widget is a Vue component with `setup()` and a template, plus a custom `v-reveal` directive. No npm and no build step |
 | Styling | **Bootstrap 5** and Bootstrap Icons with a custom light and dark theme |
 | Database | **SQLite**, created automatically from the models |
 | Jobs | **Celery and Redis** (optional, jobs run inline without Redis) |
@@ -102,7 +102,7 @@ The only thing you install is Python. Flask serves both the API and the frontend
 
 ---
 
-## <img src="https://api.iconify.design/lucide/image.svg?color=%230D9488&width=22&height=22" alt=""/> Screenshots
+## <img src="https://api.iconify.design/lucide/image.svg?color=%234F46E5&width=22&height=22" alt=""/> Screenshots
 
 | Patient dashboard (dark) | Booking a slot |
 |:---:|:---:|
@@ -116,7 +116,7 @@ The only thing you install is Python. Flask serves both the API and the frontend
 
 ---
 
-## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%230D9488&width=22&height=22" alt=""/> Project Structure
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%234F46E5&width=22&height=22" alt=""/> Project Structure
 
 ```
 Hospital-Management/
@@ -150,7 +150,7 @@ Hospital-Management/
 
 ---
 
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%230D9488&width=22&height=22" alt=""/> Getting Started
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%234F46E5&width=22&height=22" alt=""/> Getting Started
 
 You need **Python 3.11+** and an internet connection (the browser loads Vue and Bootstrap from a CDN).
 
@@ -192,7 +192,7 @@ For local emails run a test SMTP server on port 1025 (MailHog, or `python -m aio
 
 ---
 
-## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%230D9488&width=22&height=22" alt=""/> Deploy on Render
+## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%234F46E5&width=22&height=22" alt=""/> Deploy on Render
 
 The repo includes a `render.yaml` Blueprint, so deploying takes a few clicks:
 
@@ -202,7 +202,7 @@ The repo includes a `render.yaml` Blueprint, so deploying takes a few clicks:
 
 ---
 
-## <img src="https://api.iconify.design/lucide/calendar-check.svg?color=%230D9488&width=22&height=22" alt=""/> Booking Rules
+## <img src="https://api.iconify.design/lucide/calendar-check.svg?color=%234F46E5&width=22&height=22" alt=""/> Booking Rules
 
 - Slots cover the next 7 days, two blocks per day: morning 08:00 to 12:00 and evening 16:00 to 21:00.
 - One patient per block per doctor, a patient can't double-book the same time, and past blocks can't be booked.
@@ -212,7 +212,7 @@ The repo includes a `render.yaml` Blueprint, so deploying takes a few clicks:
 
 ---
 
-## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%230D9488&width=22&height=22" alt=""/> Known Limits
+## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%234F46E5&width=22&height=22" alt=""/> Known Limits
 
 - **Free hosting sleeps.** The Render free plan sleeps after 15 minutes idle, so the first visit after that can take about a minute to wake up.
 - **Live demo data resets.** The free plan has no persistent disk, so the SQLite database is rebuilt with demo data on each restart or deploy.
