@@ -6,6 +6,7 @@ import { fmtDateTime } from '../lib/format.js'
 import { auth, logout, theme, toggleTheme } from '../lib/store.js'
 import { AppLogo, UserAvatar } from './ui.js'
 import DropMenu from './DropMenu.js'
+import { prefetchPages } from '../router.js'
 
 const NAV = {
   admin: [
@@ -41,19 +42,28 @@ export default {
     const q = ref('')
     const nav = computed(() => NAV[user.value.role])
     const isActive = (item) => (item.exact ? route.path === item.to : route.path.startsWith(item.to))
+    const current = computed(() => nav.value.find(isActive))
+    const searchInput = ref(null)
+    // Press "/" or Ctrl/Cmd+K to jump to the global search (admin)
+    function onKey(e) {
+      const typing = /input|textarea|select/i.test((e.target && e.target.tagName) || '')
+      if (searchInput.value && ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'))) { e.preventDefault(); searchInput.value.focus() }
+    }
+    onMounted(() => document.addEventListener('keydown', onKey))
+    onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     const roleLabel = computed(() => ({ admin: 'Administrator', doctor: (user.value.doctor && user.value.doctor.specialization) || 'Doctor', patient: 'Patient' })[user.value.role])
 
     const notes = reactive({ items: [], unread: 0 })
     async function fetchNotes() { try { Object.assign(notes, await api.get('/api/notifications')) } catch { /* ignore */ } }
     async function openNotes() { if (notes.unread) { await api.post('/api/notifications/read').catch(() => {}); notes.unread = 0; notes.items.forEach((n) => { n.is_read = true }) } }
     let timer
-    onMounted(() => { fetchNotes(); timer = setInterval(fetchNotes, 30000) })
+    onMounted(() => { if (auth.user) prefetchPages(auth.user.role); fetchNotes(); timer = setInterval(fetchNotes, 30000) })
     onBeforeUnmount(() => clearInterval(timer))
 
     function search() { const v = q.value.trim(); if (v) { router.push({ path: '/admin/search', query: { q: v } }); q.value = '' } }
     function signOut() { logout(); router.push('/login') }
     const go = (link) => { if (link) router.push(link) }
-    return { user, drawer, q, nav, isActive, roleLabel, notes, openNotes, search, signOut, go, theme, toggleTheme, fmtDateTime }
+    return { user, drawer, q, nav, isActive, current, searchInput, roleLabel, notes, openNotes, search, signOut, go, theme, toggleTheme, fmtDateTime }
   },
   template: `
   <div class="shell">
@@ -98,8 +108,12 @@ export default {
         <div class="d-lg-none"><app-logo :to="'/' + user.role"></app-logo></div>
         <form v-if="user.role === 'admin'" class="search input-icon d-none d-md-block" @submit.prevent="search">
           <i class="bi bi-search"></i>
-          <input v-model="q" class="form-control" placeholder="Search doctors, patients, phone..." aria-label="Global search" />
+          <input ref="searchInput" v-model="q" class="form-control" placeholder="Search doctors, patients, phone..." aria-label="Global search" />
+          <kbd class="search-kbd">/</kbd>
         </form>
+        <nav v-else class="crumbs d-none d-lg-flex" aria-label="Breadcrumb">
+          <span>{{ user.role === 'doctor' ? 'Doctor' : 'Patient' }}</span><i class="bi bi-chevron-right"></i><span class="text-strong">{{ current ? current.label : 'Details' }}</span>
+        </nav>
         <div class="ms-auto d-flex align-items-center gap-1">
           <button class="btn btn-ghost btn-icon" :title="theme.mode === 'dark' ? 'Light theme' : 'Dark theme'" :aria-label="theme.mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="toggleTheme">
             <i class="bi" :class="theme.mode === 'dark' ? 'bi-sun' : 'bi-moon'"></i>

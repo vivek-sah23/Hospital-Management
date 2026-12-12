@@ -2,10 +2,14 @@
 const TOKEN_KEY = 'hms_token'
 let onUnauthorized = null
 
+// Last response for each GET url. Pages show it instantly when you come back,
+// then refresh in the background. Any change (POST/PUT/DELETE) or login/logout empties it.
+export const responseCache = new Map()
+
 export const token = {
   get: () => localStorage.getItem(TOKEN_KEY),
-  set: (t) => localStorage.setItem(TOKEN_KEY, t),
-  clear: () => localStorage.removeItem(TOKEN_KEY),
+  set: (t) => { responseCache.clear(); localStorage.setItem(TOKEN_KEY, t) },
+  clear: () => { responseCache.clear(); localStorage.removeItem(TOKEN_KEY) },
 }
 export const setUnauthorizedHandler = (fn) => { onUnauthorized = fn }
 
@@ -18,6 +22,7 @@ async function request(method, path, body) {
   const t = token.get()
   if (t) headers.Authorization = 'Bearer ' + t
   if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (method !== 'GET') responseCache.clear()
   let res
   try {
     res = await fetch(path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined })
@@ -30,6 +35,8 @@ async function request(method, path, body) {
     if (res.status === 401 && t && onUnauthorized) onUnauthorized()
     throw new ApiError(isJson && data && data.detail ? data.detail : 'Something went wrong.', res.status, isJson && data ? data.field : null)
   }
+  if (method !== 'GET') responseCache.clear()
+  else if (isJson) responseCache.set(path, data)
   return data
 }
 

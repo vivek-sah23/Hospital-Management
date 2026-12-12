@@ -1,8 +1,9 @@
 // Tiny data-loading helper: { data, loading, error, reload }.
 // Re-runs when the URL getter changes. Old responses that arrive late are ignored,
-// so fast typing in a search box never shows stale results.
+// so fast typing in a search box never shows stale results. A page you visited
+// before shows its last data at once and refreshes quietly in the background.
 const { ref, watch } = Vue
-import { api } from './api.js'
+import { api, responseCache } from './api.js'
 
 export function useFetch(source, { immediate = true } = {}) {
   const data = ref(null)
@@ -14,6 +15,7 @@ export function useFetch(source, { immediate = true } = {}) {
     const url = getUrl()
     const id = ++seq
     if (!url) { loading.value = false; return }
+    if (responseCache.has(url)) data.value = responseCache.get(url)
     loading.value = true
     error.value = null
     try {

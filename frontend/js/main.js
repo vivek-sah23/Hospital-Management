@@ -1,11 +1,12 @@
 // Entry point. Vue, Vue Router and Chart.js come from the CDN <script> tags in index.html.
-import { router } from './router.js'
+import { router, navState } from './router.js'
 import { loadUser } from './lib/store.js'
 import { ToastStack } from './components/ui.js'
 
 const App = {
   components: { ToastStack },
-  template: `<router-view></router-view><toast-stack></toast-stack>`,
+  setup: () => ({ navState }),
+  template: `<div class="route-progress" :class="{ active: navState.pending }"></div><router-view></router-view><toast-stack></toast-stack>`,
 }
 
 loadUser().then(() => Vue.createApp(App).use(router).mount('#app'))

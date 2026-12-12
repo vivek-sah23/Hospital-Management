@@ -243,7 +243,15 @@ a.list-row:hover, .list-row.hoverable:hover { background: var(--bg-hover); color
 .main-col { min-width: 0; display: flex; flex-direction: column; }
 .topbar { position: sticky; top: 0; z-index: 1020; height: 3.5rem; display: flex; align-items: center; gap: 0.5rem; padding: 0 1.25rem; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(180%) blur(10px); }
 .topbar .search { width: 100%; max-width: 340px; }
-.topbar .search .form-control { background: var(--bg-subtle); box-shadow: none; height: 2.1rem; font-size: 0.85rem; }
+.topbar .search .form-control { background: var(--bg-subtle); box-shadow: none; height: 2.1rem; font-size: 0.85rem; padding-right: 2rem; }
+.topbar .search { position: relative; }
+.search-kbd { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); font: 500 0.7rem/1 var(--bs-font-sans-serif); color: var(--text-3); background: var(--surface); border: 1px solid var(--border); border-radius: 0.3rem; padding: 0.2rem 0.4rem; pointer-events: none; }
+.search:focus-within .search-kbd { display: none; }
+.crumbs { align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--text-3); }
+.crumbs .bi { font-size: 0.7rem; }
+/* page-load bar */
+.route-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 2000; background: var(--accent); opacity: 0; transition: width 0.25s ease, opacity 0.2s ease 0.1s; pointer-events: none; }
+.route-progress.active { width: 70%; opacity: 1; transition: width 8s cubic-bezier(0.1, 0.6, 0.2, 1), opacity 0.1s; }
 .kbd { font-size: 0.7rem; color: var(--text-3); border: 1px solid var(--border); border-radius: 0.3rem; padding: 0 0.3rem; }
 .content { width: 100%; max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
 @media (min-width: 992px) { .content { padding: 2rem 2.25rem 3rem; } }

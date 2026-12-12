@@ -1,4 +1,5 @@
 const { createRouter, createWebHistory } = VueRouter
+const { reactive } = Vue
 import { auth, homeFor } from './lib/store.js'
 import AppShell from './components/AppShell.js'
 import Landing from './views/public/Landing.js'
@@ -6,8 +7,19 @@ import Login from './views/public/Login.js'
 import Register from './views/public/Register.js'
 
 const shell = (role, children) => ({ path: '/' + role, component: AppShell, meta: { role }, children })
-const page = (path) => () => import('./views/' + path + '.js')
+const pages = []
+const page = (path) => { pages.push(path); return () => import('./views/' + path + '.js') }
 
+// Load every page of a role in the background, so moving between pages doesn't wait for files.
+export function prefetchPages(role) {
+  const run = () => pages.filter((p) => p.startsWith(role + '/')).forEach((p) => import('./views/' + p + '.js').catch(() => {}))
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2000 })
+  else setTimeout(run, 300)
+}
+
+// Thin bar at the top while a page is loading (only shown if it takes longer than 120 ms).
+export const navState = reactive({ pending: false })
+let navTimer
 export const router = createRouter({
   history: createWebHistory(),
   scrollBehavior: (to, from, saved) => saved || { top: 0 },
@@ -52,3 +64,7 @@ router.beforeEach((to) => {
   if (role && auth.user.role !== role) return homeFor(auth.user.role)
   if (to.meta.guest && auth.user) return homeFor(auth.user.role)
 })
+
+router.beforeEach(() => { clearTimeout(navTimer); navTimer = setTimeout(() => { navState.pending = true }, 120) })
+router.afterEach(() => { clearTimeout(navTimer); navState.pending = false })
+router.onError(() => { clearTimeout(navTimer); navState.pending = false })
