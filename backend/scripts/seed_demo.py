@@ -34,6 +34,7 @@ DIAGNOSES = [("Hypertension", "Amlodipine 5 mg once daily"), ("Migraine", "Sumat
 def run():
     init_db()
     random.seed(7)
+    doctor_hash, patient_hash = hash_password("doctor123"), hash_password("patient123")  # hash once, not per user
     with SessionLocal() as db:
         if db.scalar(select(DoctorProfile)):
             print("Demo data already present, skipping.")
@@ -43,7 +44,7 @@ def run():
         for name, dep, spec, exp, qual, fee in DOCTORS:
             first = name.split()[0].lower()
             u = User(username=f"dr.{first}", role="doctor", email=f"dr.{first}@medicare.local",
-                     password_hash=hash_password("doctor123"))
+                     password_hash=doctor_hash)
             db.add(u); db.flush()
             d = DoctorProfile(user_id=u.id, full_name=name, specialization=spec, experience_years=exp,
                               qualification=qual, consultation_fee=fee, department_id=deps[dep].id,
@@ -53,7 +54,7 @@ def run():
         for name, age, gender in PATIENTS:
             first = name.split()[0].lower()
             u = User(username=first, role="patient", email=f"{first}@example.com",
-                     password_hash=hash_password("patient123"))
+                     password_hash=patient_hash)
             db.add(u); db.flush()
             p = PatientProfile(user_id=u.id, full_name=name, age=age, gender=gender, email=u.email,
                                phone=f"98{random.randint(10000000, 99999999)}")
