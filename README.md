@@ -5,13 +5,13 @@ A hospital management app for three roles (admin, doctor, patient), built on a l
 | Layer | Tech |
 |---|---|
 | Backend API | **Flask 3** + SQLAlchemy 2 + Pydantic (validation) + JWT login |
-| Frontend | **Vue 3** (plain JavaScript, Vite) + vue-router |
-| Styling | **Bootstrap 5** (SCSS theme) + Bootstrap Icons, light and dark mode |
+| Frontend | **Vue 3** + Vue Router, loaded from a CDN (plain JavaScript, no npm or build step) |
+| Styling | **Bootstrap 5** (CDN) + Bootstrap Icons, custom light and dark theme |
 | Database | **SQLite** (created automatically from the models) |
 | Background jobs | **Celery + Redis** (optional: the app also works without Redis) |
 | Charts | Chart.js |
 
-No Docker, no React, no Tailwind, no Postgres.
+No Docker, no React, no npm, no Postgres. The only thing you install is Python.
 
 ![Landing page](docs/screenshots/landing.png)
 
@@ -29,9 +29,9 @@ No Docker, no React, no Tailwind, no Postgres.
 
 ## Run it locally
 
-You need **Python 3.11+** and **Node.js 20+**.
+You need **Python 3.11+** and an internet connection (the browser loads Vue and Bootstrap from a CDN).
 
-### 1. Backend (Flask API on port 5000)
+### 1. Install and start
 
 ```bash
 cd backend
@@ -40,24 +40,14 @@ python -m venv .venv
 # macOS/Linux:  source .venv/bin/activate
 pip install -r requirements.txt
 python -m scripts.seed_demo     # optional: demo doctors, patients and appointments
-python -m app.main              # http://localhost:5000
+python -m app.main
 ```
+
+### 2. Open the app
+
+Go to **http://localhost:5000**. Flask serves both the API (`/api/...`) and the Vue frontend, so there is only one server to run.
 
 The database is created at `backend/instance/hospital.db` on first run, with the admin account and 5 departments.
-
-### 2. Frontend (Vue on port 5173)
-
-In a second terminal:
-
-```bash
-cd frontend
-npm install
-npm run dev                     # http://localhost:5173
-```
-
-Open http://localhost:5173. Vite forwards `/api` calls to Flask.
-
-**One server instead of two:** run `npm run build` once in `frontend`, then just run Flask and open http://localhost:5000. Flask serves the built Vue app too.
 
 ### Logins
 
@@ -94,7 +84,7 @@ pytest -q
 ```
 backend/
   app/
-    main.py            Flask app factory, error handlers, serves frontend/dist
+    main.py            Flask app factory, error handlers, serves the frontend
     web.py             request helpers: db session, auth, role_required, validation
     models.py          SQLAlchemy models (User, DoctorProfile, PatientProfile, Appointment, ...)
     schemas.py         Pydantic input/output schemas
@@ -105,11 +95,15 @@ backend/
   scripts/seed_demo.py
   tests/
 frontend/
-  src/
-    lib/               api client, store (auth, theme, toasts), formatting
-    components/        shared UI (shell, modals, slot picker, charts, ...)
-    views/             public, patient, doctor, admin pages
-    styles/app.scss    Bootstrap theme + light/dark tokens
+  index.html           loads Vue, Vue Router, Bootstrap and Chart.js from the CDN
+  css/app.css          theme (light and dark) on top of Bootstrap
+  js/main.js           creates the Vue app
+  js/router.js         pages and role-based route guard
+  js/lib/              API client, store (login, theme, toasts), formatting helpers
+  js/components/       shared UI (layout, dialogs, menus, slot picker, charts, ...)
+  js/views/            public, patient, doctor and admin pages
+  img/                 screenshots used on the landing page
+  sw.js, manifest.webmanifest, icon.svg   installable app (PWA)
 ```
 
 ## Booking rules
