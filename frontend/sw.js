@@ -1,6 +1,6 @@
 // Minimal service worker so the app is installable ("Add to desktop"). API calls always go to the network.
-const CACHE = 'medicare-v2'
-self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/icon.svg', '/css/app.css', '/js/main.js']))) })
+const CACHE = 'medicare-v3'
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/icon.svg', '/css/app.css', '/src/main.js']))) })
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url)

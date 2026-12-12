@@ -18,6 +18,8 @@
     <script src="https://cdn.jsdelivr.net/npm/vue@3.5.47/dist/vue.global.prod.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vue-router@4.6.5/dist/vue-router.global.prod.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+    <!-- Loads the .vue single-file components in the browser -->
+    <script src="https://cdn.jsdelivr.net/npm/vue3-sfc-loader@0.9.5/dist/vue3-sfc-loader.js"></script>
 
     <!-- Apply the saved theme before the page paints, so there is no flash -->
     <script>
@@ -29,6 +31,36 @@
   </head>
   <body>
     <div id="app"><div class="boot"><span class="spinner-border text-secondary" role="status"></span></div></div>
-    <script type="module" src="/js/main.js"></script>
+    <script>
+      // Load src/main.js and every .vue file it imports, compiled in the browser by vue3-sfc-loader.
+      // Compiled output is cached in localStorage, so later visits skip the compile step.
+      ;(function () {
+        var loadModule = window['vue3-sfc-loader'].loadModule
+        var CACHE = 'hms_sfc:'
+        loadModule('/src/main.js', {
+          moduleCache: { vue: Vue, 'vue-router': VueRouter },
+          getFile: function (url) {
+            return fetch(url).then(function (res) {
+              if (!res.ok) throw new Error(url + ' ' + res.status)
+              return {
+                // plain .js files here are ES modules
+                type: /\.js$/.test(url) ? '.mjs' : undefined,
+                getContentData: function (asBinary) { return asBinary ? res.arrayBuffer() : res.text() },
+              }
+            })
+          },
+          addStyle: function (css) {
+            var style = document.createElement('style')
+            style.textContent = css
+            document.head.appendChild(style)
+          },
+          compiledCache: {
+            set: function (key, str) { try { localStorage.setItem(CACHE + key, str) } catch (e) { /* storage full: skip */ } },
+            get: function (key) { return localStorage.getItem(CACHE + key) || undefined },
+          },
+          log: function (type) { if (type === 'error') console.error.apply(console, Array.prototype.slice.call(arguments, 1)) },
+        }).catch(function (err) { console.error(err) })
+      })()
+    </script>
   </body>
 </html>
