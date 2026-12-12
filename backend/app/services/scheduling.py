@@ -1,4 +1,4 @@
-"""Booking and availability rules, kept identical to v1.
+"""Booking and availability rules.
 
 - A doctor's week is the next 7 days starting today.
 - Each day has two blocks: morning (08:00-12:00) and evening (16:00-21:00).
@@ -28,7 +28,7 @@ def today() -> date:
 
 
 def block_passed(d: date, key: str) -> bool:
-    """A block that has already ended today can't be booked (v2 addition)."""
+    """A block that has already ended today can't be booked."""
     n = now_local()
     return d == n.date() and n.time() >= SLOTS[key]["end"]
 
@@ -77,7 +77,7 @@ def _availability_rows(db: Session, doctor_id: int, days):
 
 
 def week_grid(db: Session, doctor: DoctorProfile, exclude_appointment_id: int | None = None) -> list[dict]:
-    """Available / booked / unavailable for each day and block over the next 7 days (v1 logic)."""
+    """Available / booked / unavailable for each day and block over the next 7 days."""
     days = week_days()
     avail = _empty(days)
     for a in _availability_rows(db, doctor.id, days):
@@ -112,7 +112,7 @@ def free_slot_count(grid: list[dict]) -> int:
 
 def validate_slot(db: Session, doctor: DoctorProfile, patient: PatientProfile, apt_date: date,
                   slot: str, ignore_appointment_id: int | None = None) -> time:
-    """Raise BookingError with v1's messages if the slot cannot be booked. Returns the start time."""
+    """Raise BookingError if the slot cannot be booked. Returns the start time."""
     if doctor.is_blacklisted:
         raise BookingError("This doctor is not available.")
     if apt_date < today():
@@ -190,8 +190,8 @@ def doctor_week_state(db: Session, doctor: DoctorProfile) -> dict:
 def set_doctor_week(db: Session, doctor: DoctorProfile, selections: list[tuple[date, str]]) -> list[str]:
     """Replace the next 7 days of availability.
 
-    v1 behaviour: blocks that already have a booking are skipped. v2 keeps booked
-    blocks marked available so the booking stays valid if the patient reschedules.
+    Blocks that already have a booking stay marked available, so the booking stays
+    valid if the patient reschedules.
     Returns a list of selections ignored because they fall outside the 7-day window.
     """
     days = week_days()

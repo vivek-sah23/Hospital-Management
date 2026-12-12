@@ -1,8 +1,7 @@
 """Database models.
 
-Ported from the v1 schema (User, Department, DoctorProfile, PatientProfile,
-Appointment, Treatment, Availability) with the extra fields the MAD2 statement
-asks for, plus Payment, ExportJob and Notification.
+User, Department, DoctorProfile, PatientProfile, Appointment, Treatment,
+Availability, Payment, ExportJob and Notification.
 """
 from __future__ import annotations
 
@@ -14,10 +13,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
 
-# Appointment statuses (same values as v1)
+# Appointment statuses
 BOOKED, COMPLETED, CANCELLED = "booked", "completed", "cancelled"
 
-# Slot blocks (same as v1): one booking per block per doctor per day
+# Slot blocks: one booking per block per doctor per day
 SLOTS: dict[str, dict] = {
     "morning": {"start": time(8, 0), "end": time(12, 0), "label": "Morning", "range": "8:00 AM - 12:00 PM"},
     "evening": {"start": time(16, 0), "end": time(21, 0), "label": "Evening", "range": "4:00 PM - 9:00 PM"},
@@ -170,7 +169,7 @@ class Availability(Base):
 
 
 class Payment(Base):
-    """Dummy payment record (MAD2 optional feature). No real money moves."""
+    """Demo payment record. No real money moves."""
 
     __tablename__ = "payment"
 

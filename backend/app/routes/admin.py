@@ -114,7 +114,7 @@ def update_doctor(doctor_id):
 
 @bp.delete("/doctors/<int:doctor_id>")
 def delete_doctor(doctor_id):
-    """Removes the doctor with their appointments, treatments, availability and login (v1 behaviour)."""
+    """Removes the doctor with their appointments, treatments, availability and login."""
     s, doc = db(), get_or_404(DoctorProfile, doctor_id, "Doctor not found.")
     for apt in list(doc.appointments):
         s.delete(apt)
@@ -184,7 +184,7 @@ def update_patient(patient_id):
 
 @bp.delete("/patients/<int:patient_id>")
 def delete_patient(patient_id):
-    """v2 fix: also removes the patient's treatments, payments, exports and login account."""
+    """Also removes the patient's treatments, payments, exports and login account."""
     s, p = db(), get_or_404(PatientProfile, patient_id, "Patient not found.")
     for apt in list(p.appointments):
         s.delete(apt)
@@ -255,7 +255,7 @@ def cancel_appointment(appointment_id):
 
 @bp.get("/search")
 def search():
-    """v1 search across doctors, patients and appointments, extended to specialization and contact."""
+    """Search across doctors, patients and appointments by name, specialization or contact."""
     q = request.args.get("q", "")
     return out({"doctors": _doctors(q), "patients": _patients(q), "appointments": _appointments("all", None, q, 50)})
 

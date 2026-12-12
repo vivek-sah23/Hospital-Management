@@ -70,7 +70,7 @@ def appointment(appointment_id):
 
 @bp.post("/appointments/<int:appointment_id>/treatment")
 def update_treatment(appointment_id):
-    """Mark completed with diagnosis/prescription/notes, or cancel (v1 update_patient_history)."""
+    """Mark completed with diagnosis/prescription/notes, or cancel."""
     s, apt, body = db(), _own(appointment_id), parse(TreatmentIn)
     if body.action == "cancel":
         if apt.status != BOOKED:

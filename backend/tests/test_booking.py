@@ -72,7 +72,7 @@ def test_reschedule_and_cancel(client, make_doctor, make_patient):
     assert grid[1]["slots"]["evening"]["status"] == "booked"
     assert client.post(f"/api/patient/appointments/{apt['id']}/cancel", headers=ph).json["status"] == "cancelled"
     assert client.post(f"/api/patient/appointments/{apt['id']}/cancel", headers=ph).status_code == 400
-    # cancelled block becomes bookable again (v2 fix)
+    # a cancelled block becomes bookable again
     grid = client.get(f"/api/doctors/{doc['id']}", headers=ph).json["week"]
     assert grid[1]["slots"]["evening"]["status"] == "available"
 

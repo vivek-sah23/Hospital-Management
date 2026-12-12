@@ -82,7 +82,7 @@ def current_user() -> User:
 
 
 def role_required(*roles: str):
-    """Same idea as v1's decorator, token based. Passes the logged-in user (or their profile) to the view."""
+    """Role check for a view, token based. Passes the logged-in user (or their profile) to the view."""
     def decorator(fn):
         @wraps(fn)
         def wrapper(*args, **kwargs):

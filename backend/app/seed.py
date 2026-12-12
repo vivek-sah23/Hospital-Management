@@ -15,7 +15,7 @@ DEFAULT_DEPARTMENTS = [
 
 
 def seed_defaults(db: Session) -> None:
-    """Pre-existing single admin + default departments (same as v1)."""
+    """Pre-existing single admin + default departments."""
     if not db.scalar(select(User).where(User.role == "admin")):
         db.add(User(username=settings.admin_username, role="admin",
                     password_hash=hash_password(settings.admin_password)))
