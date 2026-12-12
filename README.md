@@ -17,12 +17,12 @@
 
 <br/>
 
-[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-2DD4BF?style=for-the-badge&labelColor=1F1D1B)](https://hospital-management-kappa-eight.vercel.app)
+<!-- LIVE_BADGE -->
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.1-0D9488?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white&labelColor=1F1D1B)](https://getbootstrap.com)
-[![Vercel](https://img.shields.io/badge/Hosting-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
+[![Render](https://img.shields.io/badge/Hosting-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white&labelColor=1F1D1B)](https://render.com)
 
 <br/>
 
@@ -33,7 +33,7 @@
   <a href="#-screenshots">Screenshots</a> &nbsp;•&nbsp;
   <a href="#-project-structure">Structure</a> &nbsp;•&nbsp;
   <a href="#-getting-started">Get Started</a> &nbsp;•&nbsp;
-  <a href="#-deploy-on-vercel">Deploy</a> &nbsp;•&nbsp;
+  <a href="#-deploy-on-render">Deploy</a> &nbsp;•&nbsp;
   <a href="#-known-limits">Limits</a>
 </p>
 
@@ -45,7 +45,7 @@
 
 > **MediCare HMS** replaces the phone calls and paper registers of a hospital front desk. Patients find a doctor and book a morning or evening slot, doctors record the diagnosis and prescription after each visit, and admins manage people, schedules and reports from one dashboard.
 
-**Live:** https://hospital-management-kappa-eight.vercel.app (demo data resets from time to time, log in with the demo accounts below)
+<!-- LIVE_LINE -->
 
 | The problem | What MediCare does |
 |:---|:---|
@@ -96,7 +96,7 @@
 | Database | **SQLite**, created automatically from the models |
 | Jobs | **Celery and Redis** (optional, jobs run inline without Redis) |
 | Charts | Chart.js |
-| Hosting | Vercel (serverless Python) |
+| Hosting | Render (Gunicorn web service) |
 
 The only thing you install is Python. Flask serves both the API and the frontend, so there is one server to run.
 
@@ -120,8 +120,6 @@ The only thing you install is Python. Flask serves both the API and the frontend
 
 ```
 Hospital-Management/
-├── api/
-│   └── index.py              Vercel entry point (demo database in /tmp)
 ├── backend/
 │   ├── app/
 │   │   ├── main.py           Flask app factory, error handlers, serves the frontend
@@ -147,8 +145,7 @@ Hospital-Management/
 │   ├── img/                  landing page previews
 │   └── sw.js, manifest.webmanifest, icon.svg   installable app
 ├── docs/screenshots/
-├── requirements.txt          runtime packages for Vercel
-└── vercel.json
+└── render.yaml               Render Blueprint (one web service)
 ```
 
 ---
@@ -195,14 +192,13 @@ For local emails run a test SMTP server on port 1025 (MailHog, or `python -m aio
 
 ---
 
-## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%230D9488&width=22&height=22" alt=""/> Deploy on Vercel
+## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%230D9488&width=22&height=22" alt=""/> Deploy on Render
 
-1. New Project > import this repository.
-2. Keep the root directory as `./` and the framework preset as Other. `vercel.json` serves `frontend/` from Vercel's CDN and sends `/api/*` to `api/index.py`, running in the Mumbai region (`bom1`).
-3. Optional: add a `SECRET_KEY` environment variable.
-4. Deploy.
+The repo includes a `render.yaml` Blueprint, so deploying takes a few clicks:
 
-On Vercel the app keeps its SQLite database in `/tmp` and fills it with the demo data on each cold start. Set `SEED_DEMO=0` to start with only the admin account.
+1. In Render, choose **New > Blueprint** and pick this repository.
+2. Render reads `render.yaml`: a free Python web service in Singapore, built from `backend/`, with a generated `SECRET_KEY`.
+3. Click **Apply**. The start command creates the database with demo data, then runs Gunicorn.
 
 ---
 
@@ -218,8 +214,9 @@ On Vercel the app keeps its SQLite database in `/tmp` and fills it with the demo
 
 ## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%230D9488&width=22&height=22" alt=""/> Known Limits
 
-- **Live demo data resets.** Vercel functions only allow writing to `/tmp`, so the demo database is rebuilt on every cold start, and accounts or bookings made there do not last.
-- **No queued jobs on Vercel.** Celery and Redis do not run on serverless hosting, so exports and job buttons run inline. Scheduled reminders and monthly reports need the Celery setup above.
+- **Free hosting sleeps.** The Render free plan sleeps after 15 minutes idle, so the first visit after that can take about a minute to wake up.
+- **Live demo data resets.** The free plan has no persistent disk, so the SQLite database is rebuilt with demo data on each restart or deploy.
+- **No queued jobs in the demo.** The live demo runs without Redis, so exports and job buttons run inline. Scheduled reminders and monthly reports need the Celery setup above.
 - **No real email in the demo.** Emails need an SMTP server set through the `MAIL_*` variables.
 - **Payments are a demo.** The card and UPI form records a payment but charges nothing.
 
@@ -228,7 +225,6 @@ On Vercel the app keeps its SQLite database in `/tmp` and fills it with the demo
 <div align="center">
 
 Designed & Developed by **Vivek**<br/>
-© 2026 All rights reserved.<br/>
-<a href="https://hospital-management-kappa-eight.vercel.app">Live demo</a>
+© 2026 All rights reserved.
 
 </div>
