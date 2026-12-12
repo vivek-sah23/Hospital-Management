@@ -22,19 +22,15 @@
 [![Flask](https://img.shields.io/badge/Flask-3.1-4F46E5?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white&labelColor=1F1D1B)](https://getbootstrap.com)
-[![Render](https://img.shields.io/badge/Hosting-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white&labelColor=1F1D1B)](https://render.com)
 
 <br/>
 
 <p>
-  <a href="#-overview">Overview</a> &nbsp;•&nbsp;
-  <a href="#-key-features">Features</a> &nbsp;•&nbsp;
-  <a href="#-tech-stack">Stack</a> &nbsp;•&nbsp;
+  <a href="https://medicare-hms-5zvd.onrender.com"><b>Live demo</b></a> &nbsp;•&nbsp;
+  <a href="#-features">Features</a> &nbsp;•&nbsp;
+  <a href="#-tech-stack">Tech Stack</a> &nbsp;•&nbsp;
   <a href="#-screenshots">Screenshots</a> &nbsp;•&nbsp;
-  <a href="#-project-structure">Structure</a> &nbsp;•&nbsp;
-  <a href="#-getting-started">Get Started</a> &nbsp;•&nbsp;
-  <a href="#-deploy-on-render">Deploy</a> &nbsp;•&nbsp;
-  <a href="#-known-limits">Limits</a>
+  <a href="#-getting-started">Getting Started</a>
 </p>
 
 </div>
@@ -43,16 +39,17 @@
 
 ## <img src="https://api.iconify.design/lucide/heart-pulse.svg?color=%234F46E5&width=22&height=22" alt=""/> Overview
 
-> **MediCare HMS** replaces the phone calls and paper registers of a hospital front desk. Patients find a doctor and book a morning or evening slot, doctors record the diagnosis and prescription after each visit, and admins manage people, schedules and reports from one dashboard.
+**MediCare HMS** brings a hospital's front desk online. Patients find a doctor and book a slot, doctors record each visit, and admins manage people, schedules and reports from one dashboard.
 
-**Live:** https://medicare-hms-5zvd.onrender.com (free hosting, the first visit after idle can take about a minute to wake up)
+**Live:** https://medicare-hms-5zvd.onrender.com
 
-| The problem | What MediCare does |
-|:---|:---|
-| Booking means calling the front desk | Patients pick an open slot in the next 7 days, online |
-| Double bookings and clashes | One patient per slot per doctor, enforced on the server |
-| Visit notes get lost on paper | Diagnosis, prescription and notes saved to a timeline |
-| Admins have no overview | Live stats, charts, search and one-click jobs |
+| Role | Username | Password |
+|:---|:---|:---|
+| Admin | `admin` | `admin123` |
+| Doctor | `dr.aarav` | `doctor123` |
+| Patient | `rahul` | `patient123` |
+
+> Hosted on a free plan: the first visit after a quiet spell can take about a minute, and demo data resets on restart.
 
 <div align="center">
   <img src="docs/screenshots/landing.png" alt="MediCare landing page" width="100%"/>
@@ -60,29 +57,15 @@
 
 ---
 
-## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%234F46E5&width=22&height=22" alt=""/> Key Features
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%234F46E5&width=22&height=22" alt=""/> Features
 
-| Role | What they get |
+| Role | Highlights |
 |:---|:---|
-| **Patients** | Register and log in, search doctors by name, specialization, department or free day, book, reschedule or cancel a slot, pay completed visits with a demo card or UPI form, see a treatment timeline, export history as CSV, edit profile |
-| **Doctors** | Today's and upcoming visits, record diagnosis, prescription, notes and next visit, set availability for the next 7 days, full history of assigned patients, monthly HTML activity report |
-| **Admins** | Dashboard with stats and charts, add, edit, blacklist or delete doctors and patients, set any doctor's availability, global search, list and cancel appointments, run scheduled jobs on demand |
+| **Patient** | Search doctors by name, specialty, department or free day · book, reschedule or cancel a morning or evening slot · pay completed visits (demo card or UPI) · treatment timeline · CSV export |
+| **Doctor** | Today's and upcoming visits · record diagnosis, prescription and notes · set availability for the next 7 days · patient history · monthly activity report |
+| **Admin** | Live stats and charts · manage, blacklist or remove doctors and patients · global search · cancel appointments · run scheduled jobs on demand |
 
-### Background jobs
-
-| Job | When | What it does |
-|:---|:---|:---|
-| Daily reminders | Every morning | Email and Google Chat reminder for today's visits |
-| Monthly report | 1st of the month | HTML activity report emailed to each doctor |
-| CSV export | On request | Patient's treatment history as a CSV, with a notification when ready |
-
-### Also included
-
-- SaaS-style interface with **light and dark mode**, an indigo and violet palette, smooth page transitions, scroll animations and counting stats
-- Responsive layout with a mobile menu
-- Installable as an app (PWA)
-- Validation in the browser and on the server
-- Caching with expiry (Redis, or in memory without it)
+Also: daily reminders and monthly reports (Celery), light and dark mode, responsive layout, installable as an app (PWA), and validation in the browser and on the server.
 
 ---
 
@@ -90,142 +73,60 @@
 
 | Layer | Tech |
 |:---|:---|
-| Backend API | **Flask 3**, SQLAlchemy 2, Pydantic 2, JWT login |
-| Frontend | **Vue 3** single-file components (`.vue`) and **Vue Router 4**, all loaded from a CDN. The `.vue` files are compiled in the browser by [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader), so there is no npm and no build step |
-| Styling | **Bootstrap 5** and Bootstrap Icons with a custom light and dark theme |
-| Database | **SQLite**, created automatically from the models |
-| Jobs | **Celery and Redis** (optional, jobs run inline without Redis) |
-| Charts | Chart.js |
-| Hosting | Render (Gunicorn web service) |
-
-The only thing you install is Python. Flask serves both the API and the frontend, so there is one server to run.
+| Backend | **Flask 3**, SQLAlchemy 2, Pydantic 2, JWT auth |
+| Frontend | **Vue 3** single-file components (`.vue`) and **Vue Router 4** from a CDN, compiled in the browser by [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader). No npm, no build step |
+| UI | Bootstrap 5, Bootstrap Icons, Chart.js |
+| Data | SQLite |
+| Jobs | Celery and Redis (optional, jobs run inline without Redis) |
+| Hosting | Render, Gunicorn |
 
 ---
 
 ## <img src="https://api.iconify.design/lucide/image.svg?color=%234F46E5&width=22&height=22" alt=""/> Screenshots
 
-| Patient dashboard (dark) | Booking a slot |
+| Patient dashboard | Booking a slot |
 |:---:|:---:|
 | <img src="docs/screenshots/patient-dark.png" alt="Patient dashboard" width="100%"/> | <img src="docs/screenshots/booking.png" alt="Booking" width="100%"/> |
-| **Admin dashboard (dark)** | **Doctor consultation** |
-| <img src="docs/screenshots/admin-dark.png" alt="Admin dashboard" width="100%"/> | <img src="docs/screenshots/consultation.png" alt="Consultation" width="100%"/> |
-
-<div align="center">
-  <img src="docs/screenshots/mobile-booking.png" alt="Mobile booking" width="260"/>
-</div>
-
----
-
-## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%234F46E5&width=22&height=22" alt=""/> Project Structure
-
-```
-Hospital-Management/
-├── backend/
-│   ├── app/
-│   │   ├── main.py           Flask app factory, error handlers, serves the frontend
-│   │   ├── web.py            DB session, auth, role checks, validation helpers
-│   │   ├── models.py         User, DoctorProfile, PatientProfile, Appointment, ...
-│   │   ├── schemas.py        Pydantic input and output schemas
-│   │   ├── routes/           auth, common, admin, doctor, patient blueprints
-│   │   ├── services/         booking rules, jobs, email and Google Chat
-│   │   ├── worker.py         Celery app and beat schedule
-│   │   └── templates/        monthly report HTML
-│   ├── scripts/seed_demo.py  demo doctors, patients and visits
-│   ├── tests/                API tests (pytest)
-│   └── requirements.txt
-├── frontend/
-│   ├── index.html            loads Vue, Vue Router, Bootstrap, Chart.js and vue3-sfc-loader from the CDN
-│   ├── css/app.css           design system, light and dark theme, animations
-│   ├── src/
-│   │   ├── main.js           creates the Vue app and the v-reveal directive
-│   │   ├── App.vue           root component
-│   │   ├── router.js         pages and role-based route guard
-│   │   ├── lib/              API client, store, formatting helpers
-│   │   ├── components/       AppShell.vue, AppModal.vue, SlotPicker.vue, BarChart.vue, ...
-│   │   └── views/            public, patient, doctor and admin pages (.vue)
-│   └── sw.js, manifest.webmanifest, icon.svg   installable app
-├── docs/screenshots/
-└── render.yaml               Render Blueprint (one web service)
-```
+| **Admin overview** | **Doctor consultation** |
+| <img src="docs/screenshots/admin-dark.png" alt="Admin overview" width="100%"/> | <img src="docs/screenshots/consultation.png" alt="Consultation" width="100%"/> |
 
 ---
 
 ## <img src="https://api.iconify.design/lucide/rocket.svg?color=%234F46E5&width=22&height=22" alt=""/> Getting Started
 
-You need **Python 3.11+** and an internet connection (the browser loads Vue and Bootstrap from a CDN).
+Requires **Python 3.11+**.
 
 ```bash
 cd backend
 python -m venv .venv
-# Windows:      .venv\Scripts\activate
-# macOS/Linux:  source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m scripts.seed_demo     # optional: demo doctors, patients and visits
-python -m app.main              # http://localhost:5000
-pytest -q                       # API tests
+python -m scripts.seed_demo      # demo doctors, patients and visits
+python -m app.main               # http://localhost:5000
 ```
 
-The database is created at `backend/instance/hospital.db` on first run, with the admin account and 5 departments.
+Flask serves both the API and the Vue frontend. Run the tests with `pytest -q`.
 
-### Demo logins
+For background jobs, set `REDIS_URL` in `backend/.env` and start `celery -A app.worker worker` and `celery -A app.worker beat`.
 
-| Role | Username | Password |
-|:---|:---|:---|
-| Admin | `admin` | `admin123` |
-| Doctor | `dr.aarav`, `dr.priya`, `dr.rohan`, ... | `doctor123` |
-| Patient | `rahul`, `kavya`, `arjun`, ... | `patient123` |
+### Project structure
 
-### Optional: Redis and Celery
-
-Without Redis everything still works: the cache is in memory and the CSV export and "Run" buttons run immediately. For real background jobs:
-
-1. Start Redis (WSL or Memurai on Windows, `brew install redis` on macOS, `sudo apt install redis-server` on Linux).
-2. Create `backend/.env` and set `REDIS_URL=redis://localhost:6379/0`.
-3. In two more terminals inside `backend`:
-
-```bash
-celery -A app.worker worker --loglevel=info      # add --pool=solo on Windows
-celery -A app.worker beat --loglevel=info        # daily reminders and monthly reports
 ```
-
-For local emails run a test SMTP server on port 1025 (MailHog, or `python -m aiosmtpd -n -l localhost:1025`). For Google Chat reminders set `GCHAT_WEBHOOK_URL`.
-
----
-
-## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%234F46E5&width=22&height=22" alt=""/> Deploy on Render
-
-The repo includes a `render.yaml` Blueprint, so deploying takes a few clicks:
-
-1. In Render, choose **New > Blueprint** and pick this repository.
-2. Render reads `render.yaml`: a free Python web service in Singapore, built from `backend/`, with a generated `SECRET_KEY`.
-3. Click **Apply**. The start command creates the database with demo data, then runs Gunicorn.
-
----
-
-## <img src="https://api.iconify.design/lucide/calendar-check.svg?color=%234F46E5&width=22&height=22" alt=""/> Booking Rules
-
-- Slots cover the next 7 days, two blocks per day: morning 08:00 to 12:00 and evening 16:00 to 21:00.
-- One patient per block per doctor, a patient can't double-book the same time, and past blocks can't be booked.
-- Doctors choose which blocks are open. Booked blocks stay taken until the visit is completed or cancelled.
-- Only booked visits can be completed, cancelled or rescheduled. Payment opens after a completed visit.
-- Blacklisted users can't log in, and blacklisted doctors can't be booked.
-
----
-
-## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%234F46E5&width=22&height=22" alt=""/> Known Limits
-
-- **Free hosting sleeps.** The Render free plan sleeps after 15 minutes idle, so the first visit after that can take about a minute to wake up.
-- **Live demo data resets.** The free plan has no persistent disk, so the SQLite database is rebuilt with demo data on each restart or deploy.
-- **No queued jobs in the demo.** The live demo runs without Redis, so exports and job buttons run inline. Scheduled reminders and monthly reports need the Celery setup above.
-- **No real email in the demo.** Emails need an SMTP server set through the `MAIL_*` variables.
-- **Payments are a demo.** The card and UPI form records a payment but charges nothing.
+backend/
+  app/          Flask app: models, routes, services, Celery worker
+  scripts/      demo data seeder
+  tests/        API tests
+frontend/
+  index.html    loads Vue, Vue Router, Bootstrap and vue3-sfc-loader from the CDN
+  css/          design system (light and dark)
+  src/          main.js, App.vue, router.js, components/*.vue, views/**/*.vue, lib/
+```
 
 ---
 
 <div align="center">
 
 Designed & Developed by **Vivek**<br/>
-© 2026 All rights reserved.<br/>
-<a href="https://medicare-hms-5zvd.onrender.com">Live demo</a>
+© 2026 All rights reserved.
 
 </div>
