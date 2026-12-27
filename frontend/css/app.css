@@ -356,7 +356,8 @@ a.list-row:hover { background: var(--bg-hover); color: inherit; }
 .modal-x-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s1); padding: var(--s2) var(--s3); border-top: 1px solid var(--border); background: var(--bg-subtle); border-radius: 0 0 var(--r-card) var(--r-card); }
 .modal-enter-from, .modal-leave-to { opacity: 0; }
 .modal-enter-from .modal-x, .modal-leave-to .modal-x { transform: translateY(8px); }
-.modal-enter-active, .modal-leave-active, .modal-enter-active .modal-x, .modal-leave-active .modal-x { transition: opacity 0.16s ease, transform 0.16s ease; }
+.modal-enter-active, .modal-enter-active .modal-x { transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+.modal-leave-active, .modal-leave-active .modal-x { transition: opacity 0.14s var(--ease-out), transform 0.14s var(--ease-out); }
 body.modal-lock { overflow: hidden; }
 
 /* ---------- toasts ---------- */
