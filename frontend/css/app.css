@@ -132,40 +132,55 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-family: var(--font-h
 /* one visible focus style for everything you can tab to */
 :where(a, button, [role='button'], [tabindex], summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-control); }
 
-/* ---------- buttons ---------- */
-.btn { --bs-btn-font-weight: 500; --bs-btn-font-size: 0.875rem; --bs-btn-padding-y: 0.45rem; --bs-btn-padding-x: 0.85rem; --bs-btn-border-radius: 0.5rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; white-space: nowrap; transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s; }
-.btn-sm { --bs-btn-font-size: 0.8125rem; --bs-btn-padding-y: 0.3rem; --bs-btn-padding-x: 0.6rem; --bs-btn-border-radius: 0.45rem; }
-.btn-lg { --bs-btn-font-size: 1rem; --bs-btn-padding-y: 0.65rem; --bs-btn-padding-x: 1.25rem; --bs-btn-border-radius: 0.6rem; }
-.btn:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
-.btn-primary { --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-color: var(--on-accent); --bs-btn-hover-bg: var(--accent-hover); --bs-btn-hover-border-color: var(--accent-hover); --bs-btn-hover-color: var(--on-accent); --bs-btn-active-bg: var(--accent-hover); --bs-btn-active-border-color: var(--accent-hover); --bs-btn-active-color: var(--on-accent); --bs-btn-disabled-bg: var(--accent); --bs-btn-disabled-border-color: var(--accent); --bs-btn-disabled-color: var(--on-accent); box-shadow: var(--shadow-sm); }
-.btn-secondary, .btn-outline-secondary { --bs-btn-bg: var(--surface); --bs-btn-color: var(--text); --bs-btn-border-color: var(--border-strong); --bs-btn-hover-bg: var(--bg-hover); --bs-btn-hover-color: var(--text); --bs-btn-hover-border-color: var(--border-strong); --bs-btn-active-bg: var(--bg-muted); --bs-btn-active-color: var(--text); --bs-btn-active-border-color: var(--border-strong); --bs-btn-disabled-bg: var(--surface); --bs-btn-disabled-color: var(--text-3); --bs-btn-disabled-border-color: var(--border); box-shadow: var(--shadow-sm); }
+/* ---------- buttons ----------
+   One solid .btn-primary per screen. Everything else is .btn-secondary
+   (outlined), .btn-ghost, or .btn-text (a plain text link). */
+.btn { --bs-btn-font-weight: 600; --bs-btn-font-size: 0.9375rem; --bs-btn-padding-y: 0; --bs-btn-padding-x: var(--s2); --bs-btn-border-radius: var(--r-control); --bs-btn-border-width: 1px; min-height: var(--control-h); display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); white-space: nowrap; box-shadow: none; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+.btn-sm { --bs-btn-font-size: 0.875rem; --bs-btn-padding-x: 0.75rem; min-height: var(--control-h-sm); }
+.btn-lg { --bs-btn-font-size: 1rem; --bs-btn-padding-x: var(--s3); min-height: 3rem; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; }
+.btn:disabled, .btn.disabled { opacity: 0.55; }
+.btn-primary { --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-color: var(--on-accent); --bs-btn-hover-bg: var(--accent-hover); --bs-btn-hover-border-color: var(--accent-hover); --bs-btn-hover-color: var(--on-accent); --bs-btn-active-bg: var(--accent-hover); --bs-btn-active-border-color: var(--accent-hover); --bs-btn-active-color: var(--on-accent); --bs-btn-disabled-bg: var(--accent); --bs-btn-disabled-border-color: var(--accent); --bs-btn-disabled-color: var(--on-accent); }
+.btn-secondary, .btn-outline-secondary { --bs-btn-bg: transparent; --bs-btn-color: var(--text); --bs-btn-border-color: var(--border-strong); --bs-btn-hover-bg: var(--bg-hover); --bs-btn-hover-color: var(--text); --bs-btn-hover-border-color: var(--border-strong); --bs-btn-active-bg: var(--bg-muted); --bs-btn-active-color: var(--text); --bs-btn-active-border-color: var(--border-strong); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-color: var(--text-3); --bs-btn-disabled-border-color: var(--border); }
+.btn-outline-primary { --bs-btn-bg: transparent; --bs-btn-color: var(--accent-text); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: var(--accent-soft); --bs-btn-hover-color: var(--accent-text); --bs-btn-hover-border-color: var(--accent); --bs-btn-active-bg: var(--accent-soft); --bs-btn-active-color: var(--accent-text); --bs-btn-active-border-color: var(--accent); }
 .btn-ghost { --bs-btn-color: var(--text-2); --bs-btn-hover-bg: var(--bg-hover); --bs-btn-hover-color: var(--text); --bs-btn-active-bg: var(--bg-muted); --bs-btn-active-color: var(--text); --bs-btn-border-color: transparent; --bs-btn-hover-border-color: transparent; --bs-btn-active-border-color: transparent; }
+.btn-text { --bs-btn-color: var(--accent-text); --bs-btn-hover-color: var(--accent-hover); --bs-btn-active-color: var(--accent-hover); --bs-btn-border-color: transparent; --bs-btn-hover-border-color: transparent; --bs-btn-active-border-color: transparent; --bs-btn-padding-x: var(--s1); }
+.btn-text:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btn-soft { --bs-btn-bg: var(--accent-soft); --bs-btn-color: var(--accent-text); --bs-btn-border-color: transparent; --bs-btn-hover-bg: var(--accent-soft); --bs-btn-hover-color: var(--accent-hover); --bs-btn-hover-border-color: var(--accent); --bs-btn-active-bg: var(--accent-soft); --bs-btn-active-color: var(--accent-hover); --bs-btn-active-border-color: var(--accent); }
+/* red is only for destructive actions */
+.btn-danger { --bs-btn-bg: #b42318; --bs-btn-border-color: #b42318; --bs-btn-color: #fff; --bs-btn-hover-bg: #912018; --bs-btn-hover-border-color: #912018; --bs-btn-hover-color: #fff; --bs-btn-active-bg: #912018; --bs-btn-active-border-color: #912018; --bs-btn-disabled-bg: #b42318; --bs-btn-disabled-border-color: #b42318; }
 .btn-danger-ghost { --bs-btn-color: var(--red); --bs-btn-hover-bg: var(--red-bg); --bs-btn-hover-color: var(--red); --bs-btn-active-bg: var(--red-bg); --bs-btn-active-color: var(--red); --bs-btn-border-color: transparent; --bs-btn-hover-border-color: transparent; --bs-btn-active-border-color: transparent; }
-.btn-danger { --bs-btn-bg: #dc2626; --bs-btn-border-color: #dc2626; --bs-btn-hover-bg: #b91c1c; --bs-btn-hover-border-color: #b91c1c; --bs-btn-active-bg: #b91c1c; --bs-btn-disabled-bg: #dc2626; --bs-btn-disabled-border-color: #dc2626; }
-.btn-soft { --bs-btn-bg: var(--accent-soft); --bs-btn-color: var(--accent-text); --bs-btn-border-color: transparent; --bs-btn-hover-bg: var(--accent); --bs-btn-hover-color: var(--on-accent); --bs-btn-hover-border-color: transparent; --bs-btn-active-bg: var(--accent-hover); --bs-btn-active-color: var(--on-accent); --bs-btn-active-border-color: transparent; }
-.btn-icon { width: 2.1rem; height: 2.1rem; padding: 0; }
-.btn-icon.btn-sm { width: 1.85rem; height: 1.85rem; }
+.btn-icon { width: var(--control-h); height: var(--control-h); padding: 0; }
+.btn-icon.btn-sm { width: var(--control-h-sm); height: var(--control-h-sm); }
+/* touch screens get 44px targets */
+@media (pointer: coarse) {
+  .btn { min-height: 2.75rem; }
+  .btn-icon, .btn-icon.btn-sm { width: 2.75rem; height: 2.75rem; }
+}
 
-/* ---------- forms ---------- */
-.form-label { font-weight: 500; font-size: 0.8125rem; color: var(--text-2); margin-bottom: 0.35rem; }
-.form-control, .form-select { font-size: 0.9rem; padding: 0.5rem 0.75rem; border-color: var(--border-strong); background-color: var(--surface); color: var(--text); border-radius: 0.5rem; box-shadow: var(--shadow-sm); transition: border-color 0.15s, box-shadow 0.15s; }
-.form-select { padding-right: 2.25rem; }
-.form-control-lg { font-size: 1rem; padding: 0.65rem 0.9rem; }
-.form-control::placeholder { color: var(--text-3); opacity: 0.8; }
+/* ---------- inputs ---------- */
+.form-label { font-weight: 600; font-size: 0.875rem; color: var(--text); margin-bottom: var(--s1); }
+.form-control, .form-select { min-height: var(--control-h); font-size: 1rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--r-control); background-color: var(--surface); color: var(--text); box-shadow: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.form-select { padding-right: 2.5rem; }
+textarea.form-control { min-height: 6rem; }
+.form-control-lg { min-height: 3rem; font-size: 1rem; padding: 0.75rem 1rem; }
+.form-control::placeholder { color: var(--text-3); opacity: 1; }
+.form-control:hover, .form-select:hover { border-color: var(--text-3); }
 .form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); background-color: var(--surface); color: var(--text); }
+.form-control:disabled, .form-select:disabled { background-color: var(--bg-muted); color: var(--text-3); }
 .form-control.is-invalid, .form-select.is-invalid { border-color: var(--red); background-image: none; padding-right: 0.75rem; }
 .form-control.is-invalid:focus { box-shadow: 0 0 0 3px var(--red-bg); }
-.invalid-feedback { color: var(--red); font-size: 0.78rem; }
-.form-text { color: var(--text-3); font-size: 0.78rem; }
+.invalid-feedback { color: var(--red); font-size: 0.875rem; margin-top: var(--s1); }
+.form-text { color: var(--text-3); font-size: 0.875rem; margin-top: var(--s1); }
 .form-check-input { border-color: var(--border-strong); background-color: var(--surface); }
 .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
 .form-check-input:focus { box-shadow: 0 0 0 3px var(--ring); border-color: var(--accent); }
-.form-switch .form-check-input { width: 2.1em; cursor: pointer; }
+.form-switch .form-check-input { width: 2.25em; cursor: pointer; }
 [data-bs-theme='dark'] input[type='date'], [data-bs-theme='dark'] input[type='month'] { color-scheme: dark; }
 .input-icon { position: relative; }
-.input-icon > .bi { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; font-size: 0.9rem; }
-.input-icon > .form-control { padding-left: 2.3rem; }
-.input-icon > .clear { position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%); }
+.input-icon > .bi { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; font-size: 1rem; }
+.input-icon > .form-control { padding-left: 2.5rem; }
+.input-icon > .clear { position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); }
 
 /* ---------- surfaces ---------- */
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; }
@@ -460,12 +475,6 @@ a.list-row:hover::before { transform: scaleY(1); }
 .stat:hover { background: var(--bg-subtle); }
 .stats { overflow: hidden; }
 
-/* buttons: lift on hover, press on click */
-.btn { transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.2s, transform 0.15s; }
-.btn:active:not(:disabled) { transform: scale(0.97); }
-.btn-primary { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0)); box-shadow: 0 1px 2px rgba(16, 18, 48, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
-.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 20px -8px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
-.btn-secondary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-md); }
 
 /* sidebar: tinted active item with an accent bar */
 .sidebar { gap: 0.3rem; }
@@ -526,10 +535,6 @@ footer.lp-foot { text-align: center; }
 .blob { animation-duration: 11s; }
 @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(60px, -40px) scale(1.12); } 66% { transform: translate(-40px, 30px) scale(0.94); } }
 
-/* primary buttons: vivid gradient with white text in both themes */
-.btn-primary { --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff; --bs-btn-disabled-color: #fff; --bs-btn-bg: #5b55ef; --bs-btn-border-color: transparent; --bs-btn-hover-bg: #4f46e5; --bs-btn-hover-border-color: transparent; --bs-btn-active-bg: #4338ca; --bs-btn-active-border-color: transparent; --bs-btn-disabled-bg: #8b87f3; --bs-btn-disabled-border-color: transparent; background-image: linear-gradient(135deg, #6366f1, #8b5cf6); }
-.btn-primary:hover:not(:disabled) { background-image: linear-gradient(135deg, #5b5ef0, #7c4dee); }
-.btn-primary:disabled { background-image: none; opacity: 0.6; }
 
 /* =====================================================================
    Design audit pass
