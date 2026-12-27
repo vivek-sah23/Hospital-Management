@@ -15,10 +15,9 @@
     </header>
 
     <section class="hero">
-      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div>
       <div class="container position-relative text-center">
         <span class="pill anim-up" style="--i: 0"><span class="tag">Live</span>Now booking<transition name="word" mode="out-in"><b :key="word" class="pill-word">{{ word }}</b></transition></span>
-        <h1 class="mt-4 mb-3 anim-up" style="--i: 1">Hospital care,<br /><span class="grad-text">without the waiting room.</span></h1>
+        <h1 class="mt-4 mb-3 anim-up" style="--i: 1">Hospital care,<br />without the waiting room.</h1>
         <p class="lead mb-4 anim-up" style="--i: 2">Find the right specialist, pick a morning or evening slot, and keep every diagnosis and prescription in one place. Built for patients, doctors and hospital staff.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2 anim-up" style="--i: 3">
           <router-link to="/register" class="btn btn-primary btn-lg">Book your first visit <i class="bi bi-arrow-right"></i></router-link>
@@ -119,7 +118,7 @@
 
     <section class="closing">
       <div class="container text-center" v-reveal>
-        <h2 class="lp-h2 mb-3">Your next appointment is<br /><span class="grad-text">a few clicks away.</span></h2>
+        <h2 class="lp-h2 mb-3">Your next appointment is<br />a few clicks away.</h2>
         <p class="text-2 mb-4">Free to sign up. No queues, no phone calls.</p>
         <div class="d-flex flex-wrap gap-2 justify-content-center">
           <router-link to="/register" class="btn btn-primary btn-lg">Get started <i class="bi bi-arrow-right"></i></router-link>

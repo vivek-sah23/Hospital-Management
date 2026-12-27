@@ -1,7 +1,6 @@
 <template>
   <div class="auth">
     <aside class="auth-side">
-      <div class="blob b1"></div><div class="blob b2"></div><div class="grid-bg"></div>
       <app-logo class="position-relative"></app-logo>
       <div class="position-relative" style="max-width: 26rem">
         <h2 class="fw-bold mb-3 anim-up" style="--i: 0; font-size: 2.25rem; letter-spacing: -0.035em">{{ sideTitle }}</h2>
