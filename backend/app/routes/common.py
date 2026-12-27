@@ -1,4 +1,4 @@
-"""Shared endpoints: departments, doctor search, doctor detail + week grid, notifications."""
+"""Shared endpoints: departments, public doctor list, doctor search, doctor detail + week grid, notifications."""
 from datetime import date
 
 from flask import Blueprint, request
@@ -6,7 +6,7 @@ from sqlalchemy import func, or_, select
 
 from app.core import cache
 from app.models import Department, DoctorProfile, Notification
-from app.schemas import DepartmentOut, DoctorDetailOut, DoctorOut, NotificationOut
+from app.schemas import DepartmentOut, DoctorDetailOut, DoctorOut, NotificationOut, PublicDoctorOut
 from app.services.scheduling import free_slot_count, week_grid
 from app.web import ApiError, db, get_or_404, me, out, role_required
 
@@ -29,6 +29,25 @@ def _departments() -> list[dict]:
 def departments():
     """Public: used by the landing page and patient dashboard. Cached."""
     return out(cache.cached("departments", _departments, ttl=600))
+
+
+@bp.get("/public/doctors")
+def public_doctors():
+    """Public and read-only: doctors with fee, experience and their open slots this week, for the landing page."""
+    s = db()
+    result = []
+    for d in s.scalars(select(DoctorProfile).where(DoctorProfile.is_blacklisted.is_(False))
+                       .order_by(DoctorProfile.full_name)):
+        grid = week_grid(s, d)
+        nxt = next(({"date": day["date"], "weekday": day["weekday"], "slot": key, "label": c["label"], "range": c["range"]}
+                    for day in grid for key, c in day["slots"].items() if c["status"] == "available"), None)
+        result.append(PublicDoctorOut(
+            id=d.id, full_name=d.full_name, specialization=d.specialization, department_id=d.department_id,
+            department=d.department.name if d.department else None, experience_years=d.experience_years or 0,
+            consultation_fee=d.consultation_fee or 0, free_slots=free_slot_count(grid), next_slot=nxt,
+            week=[{"date": day["date"], "weekday": day["weekday"],
+                   **{key: c["status"] for key, c in day["slots"].items()}} for day in grid]))
+    return out(result)
 
 
 @bp.get("/departments/<int:department_id>")

@@ -50,6 +50,35 @@ class DepartmentOut(BaseModel):
     doctor_names: list[str] = []
 
 
+class PublicSlotOut(BaseModel):
+    date: date
+    weekday: str
+    slot: str
+    label: str
+    range: str
+
+
+class PublicDayOut(BaseModel):
+    date: date
+    weekday: str
+    morning: str
+    evening: str
+
+
+class PublicDoctorOut(BaseModel):
+    """What anyone can see about a doctor, for the landing page. No account details."""
+    id: int
+    full_name: str
+    specialization: str
+    department_id: Optional[int]
+    department: Optional[str]
+    experience_years: int
+    consultation_fee: int
+    free_slots: int
+    next_slot: Optional[PublicSlotOut]
+    week: list[PublicDayOut]
+
+
 class DoctorOut(BaseModel):
     id: int
     user_id: Optional[int]
