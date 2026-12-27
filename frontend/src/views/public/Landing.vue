@@ -106,17 +106,13 @@
       </div>
     </section>
 
-    <footer class="lp-foot py-4 mt-4">
-      <div class="container small text-secondary">
-        <div>Designed &amp; Developed by <span class="fw-semibold text-strong">Vivek</span></div>
-        <div class="xsmall mt-1">&copy; {{ year }} All rights reserved.</div>
-      </div>
-    </footer>
+    <site-footer></site-footer>
   </div>
 </template>
 
 <script>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import SiteFooter from '../../components/landing/SiteFooter.vue'
 import SiteNav from '../../components/landing/SiteNav.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import RolePreview from '../../components/landing/RolePreview.vue'
@@ -147,7 +143,7 @@ const ROLES = {
 }
 
 export default {
-  components: { SiteNav, UserAvatar, RolePreview },
+  components: { SiteFooter, SiteNav, UserAvatar, RolePreview },
   setup() {
     const departments = ref([])
     const scrolled = ref(false)
