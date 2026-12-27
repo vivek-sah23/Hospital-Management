@@ -3,13 +3,13 @@
     <site-nav></site-nav>
 
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <h1 class="anim-up" style="--i: 0">Book a specialist for this week. Pay after your visit.</h1>
-          <p class="lead anim-up" style="--i: 1">Pick a doctor, choose a morning or evening slot in the next 7 days, and pay the fee only once you have been seen.</p>
-          <router-link to="/register" class="btn btn-primary btn-lg anim-up" style="--i: 2">Book a visit</router-link>
+      <div class="container hero-text">
+        <h1 class="anim-up" style="--i: 0">Book a specialist for this week. Pay after your visit.</h1>
+        <p class="lead anim-up" style="--i: 1">Pick a doctor, choose a morning or evening slot in the next 7 days, and pay the fee only once you have been seen.</p>
+        <div class="hero-actions anim-up" style="--i: 2">
+          <router-link to="/register" class="btn btn-primary btn-lg">Book a visit</router-link>
+          <router-link to="/#departments" class="btn btn-text btn-lg">See doctors and fees</router-link>
         </div>
-        <div class="anim-up" style="--i: 2"><hero-booking :doctors="doctors"></hero-booking></div>
       </div>
     </section>
 
@@ -95,7 +95,6 @@
 
 <script>
 import { computed, onMounted, ref } from 'vue'
-import HeroBooking from '../../components/landing/HeroBooking.vue'
 import SiteFooter from '../../components/landing/SiteFooter.vue'
 import SiteNav from '../../components/landing/SiteNav.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
@@ -128,7 +127,7 @@ const SHORT = {
 }
 
 export default {
-  components: { HeroBooking, SiteFooter, SiteNav, UserAvatar },
+  components: { SiteFooter, SiteNav, UserAvatar },
   setup() {
     const doctors = ref([])
     onMounted(async () => {
