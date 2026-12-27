@@ -24,6 +24,7 @@ These rules keep every page consistent. All styles live in `css/app.css`, which 
 ## Type
 
 - Headings use Bricolage Grotesque (`--font-head`) and body text uses Inter (`--font-body`).
+- One type scale with seven sizes: 13, 14, 16, 20, 28 and 40px, plus a fluid 40 to 64px for the main headline (`--t-xs` to `--t-3xl`).
 - Body text is 16px. Small text never goes below 13px.
 - Sections don't get small coloured labels above their headings.
 
