@@ -13,6 +13,35 @@
       </div>
     </section>
 
+    <section id="departments" class="lp-section">
+      <div class="container">
+        <div class="section-head" v-reveal>
+          <h2 class="lp-h2">Departments and doctors</h2>
+          <p class="text-2 mb-0">Each doctor's experience, fee and next free slot, straight from the booking system.</p>
+        </div>
+        <div v-if="groups.length" class="dept-grid">
+          <div v-for="(g, i) in groups" :key="g.name" class="panel dept-card" v-reveal="(i % 2) * 80">
+            <div class="dept-card-head">
+              <span class="feature-ico"><i class="bi" :class="deptIcon(g.name)"></i></span>
+              <div class="min-w-0"><h3>{{ g.name }}</h3><p>{{ SHORT[g.name] || 'Consultation and follow-up care.' }}</p></div>
+            </div>
+            <router-link v-for="d in g.doctors" :key="d.id" to="/register" class="doc-row">
+              <user-avatar :name="d.full_name" size="2.5rem"></user-avatar>
+              <div class="min-w-0 flex-grow-1">
+                <div class="doc-name">Dr. {{ d.full_name }}</div>
+                <div class="doc-meta">{{ d.specialization }} · {{ d.experience_years }} {{ d.experience_years === 1 ? 'year' : 'years' }} experience</div>
+              </div>
+              <div class="doc-side">
+                <div class="doc-fee">{{ inr(d.consultation_fee) }}</div>
+                <div class="doc-next" :class="{ none: !d.next_slot }">{{ d.next_slot ? 'Next: ' + relativeDay(d.next_slot.date) + ', ' + d.next_slot.label.toLowerCase() : 'No free slots this week' }}</div>
+              </div>
+            </router-link>
+          </div>
+        </div>
+        <div v-else class="small text-secondary py-4">Departments and doctors appear here once the server is running.</div>
+      </div>
+    </section>
+
     <section id="features" class="lp-section">
       <div class="container">
         <div class="mb-5" style="max-width: 36rem" v-reveal>
@@ -37,32 +66,6 @@
       </div>
     </section>
 
-    <section id="departments" class="lp-section pt-0">
-      <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-5" v-reveal>
-            <h2 class="lp-h2 mb-3">Specialists for every need</h2>
-            <p class="text-2">Compare doctors by experience and fee, and see their free slots for the week.</p>
-            <div class="d-grid gap-3 mt-4">
-              <div class="d-flex gap-3"><span class="step-num">1</span><div><div class="fw-semibold text-strong">Create an account</div><div class="small text-secondary">Name, username and password. That's it.</div></div></div>
-              <div class="d-flex gap-3"><span class="step-num">2</span><div><div class="fw-semibold text-strong">Pick a doctor and a slot</div><div class="small text-secondary">Morning 08:00–12:00 or evening 16:00–21:00.</div></div></div>
-              <div class="d-flex gap-3"><span class="step-num">3</span><div><div class="fw-semibold text-strong">Visit and get your notes</div><div class="small text-secondary">Diagnosis and prescription are saved to your history.</div></div></div>
-            </div>
-          </div>
-          <div class="col-lg-7">
-            <router-link v-for="(d, i) in departments" :key="d.id" to="/register" class="dept-link" v-reveal="i * 70">
-              <span class="ico" :class="tones[i % tones.length]"><i class="bi" :class="deptIcon(d.name)"></i></span>
-              <div class="flex-grow-1 min-w-0"><div class="fw-semibold text-strong">{{ d.name }}</div><div class="small text-secondary">{{ SHORT[d.name] || 'Expert consultation and follow-up care.' }}</div></div>
-              <span class="avatar-stack d-none d-sm-flex"><user-avatar v-for="n in (d.doctor_names || []).slice(0, 3)" :key="n" :name="n" size="1.75rem"></user-avatar></span>
-              <span class="small text-secondary num text-nowrap">{{ d.doctor_count }} {{ d.doctor_count === 1 ? 'doctor' : 'doctors' }}</span>
-              <i class="bi bi-arrow-right arrow"></i>
-            </router-link>
-            <div v-if="!departments.length" class="small text-secondary py-4">Departments appear here once the server is running.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="closing">
       <div class="container text-center" v-reveal>
         <h2 class="lp-h2 mb-3">Your next appointment is<br />a few clicks away.</h2>
@@ -79,13 +82,13 @@
 </template>
 
 <script>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import HeroBooking from '../../components/landing/HeroBooking.vue'
 import SiteFooter from '../../components/landing/SiteFooter.vue'
 import SiteNav from '../../components/landing/SiteNav.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import { api } from '../../lib/api.js'
-import { deptIcon } from '../../lib/format.js'
+import { deptIcon, inr, relativeDay } from '../../lib/format.js'
 
 const FEATURES = [
   { icon: 'bi-calendar2-check', tone: 'tone-accent', title: 'Book in seconds', text: 'See open morning and evening slots for the next 7 days and book with one click.' },
@@ -104,14 +107,17 @@ const SHORT = {
 export default {
   components: { HeroBooking, SiteFooter, SiteNav, UserAvatar },
   setup() {
-    const departments = ref([])
     const doctors = ref([])
     onMounted(async () => {
-      try { departments.value = await api.get('/api/departments') } catch { /* the page still works without the API */ }
-      try { doctors.value = await api.get('/api/public/doctors') } catch { /* the booking preview shows a placeholder */ }
+      try { doctors.value = await api.get('/api/public/doctors') } catch { /* the page still works without the API */ }
     })
-    const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green', 'tone-accent']
-    return { departments, doctors, SHORT, tones, deptIcon, FEATURES }
+    // doctors grouped by department, departments in name order
+    const groups = computed(() => {
+      const map = {}
+      for (const d of doctors.value) (map[d.department || 'Other'] ||= []).push(d)
+      return Object.keys(map).sort().map((name) => ({ name, doctors: map[name] }))
+    })
+    return { doctors, groups, SHORT, deptIcon, inr, relativeDay, FEATURES }
   },
 }
 </script>
