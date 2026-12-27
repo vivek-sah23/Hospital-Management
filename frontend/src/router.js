@@ -20,6 +20,7 @@ export const router = createRouter({
     { path: '/', component: Landing, meta: { guest: true } },
     { path: '/login', component: Login, meta: { guest: true } },
     { path: '/register', component: Register, meta: { guest: true } },
+    { path: '/for-hospitals', component: page('public/ForHospitals') },
     shell('patient', [
       { path: '', component: page('patient/Dashboard') },
       { path: 'doctors', component: page('patient/FindDoctors') },

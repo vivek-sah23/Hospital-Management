@@ -46,29 +46,6 @@
       </div>
     </section>
 
-    <section id="roles" class="lp-section pt-0">
-      <div class="container lp-narrow">
-        <div class="roles-grid">
-          <div v-reveal>
-            <h2 class="lp-h2 mb-3">Made for everyone in the hospital</h2>
-            <p class="text-2">Each person gets their own dashboard with only what they need.</p>
-            <div class="role-tabs mt-4"><div class="segmented">
-              <button v-for="(r, key) in ROLES" :key="key" :class="{ active: role === key }" @click="role = key"><i class="bi" :class="r.icon"></i>{{ r.label }}</button>
-            </div></div>
-            <ul class="check-list mt-4">
-              <li v-for="i in ROLES[role].items.slice(0, 3)" :key="role + i"><i class="bi bi-check-circle-fill"></i><span>{{ i }}</span></li>
-            </ul>
-          </div>
-          <div v-reveal="120">
-            <div class="preview-card">
-              <div class="preview-chrome"><span></span><span></span><span></span><em>{{ ROLES[role].label }} view</em></div>
-              <transition name="swap" mode="out-in"><role-preview :key="role" :role="role" :doctors="doctors" :departments="departments"></role-preview></transition>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="departments" class="lp-section pt-0">
       <div class="container">
         <div class="row g-4 g-lg-5">
@@ -115,7 +92,6 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import SiteFooter from '../../components/landing/SiteFooter.vue'
 import SiteNav from '../../components/landing/SiteNav.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
-import RolePreview from '../../components/landing/RolePreview.vue'
 import { api } from '../../lib/api.js'
 import { deptIcon } from '../../lib/format.js'
 import { theme, toggleTheme } from '../../lib/store.js'
@@ -123,11 +99,8 @@ import { theme, toggleTheme } from '../../lib/store.js'
 const FEATURES = [
   { icon: 'bi-calendar2-check', tone: 'tone-accent', title: 'Book in seconds', text: 'See open morning and evening slots for the next 7 days and book with one click.' },
   { icon: 'bi-bell', tone: 'tone-amber', title: 'Daily reminders', text: 'Patients get a reminder by email or Google Chat on the day of their visit.', wide: true, ui: 'toast' },
-  { icon: 'bi-bar-chart-line', tone: 'tone-blue', title: 'Reports and charts', text: 'Monthly activity reports for doctors and live charts for the admin.', wide: true, ui: 'chart' },
   { icon: 'bi-arrow-repeat', tone: 'tone-violet', title: 'Reschedule or cancel', text: 'Plans changed? Move or cancel a visit, and the slot opens up for someone else.' },
   { icon: 'bi-journal-medical', tone: 'tone-green', title: 'Full treatment history', text: 'Diagnosis, prescriptions and notes from every visit, in one timeline.', ui: 'med' },
-  { icon: 'bi-filetype-csv', tone: 'tone-red', title: 'Export as CSV', text: 'Download your full history. The file is prepared in the background.' },
-  { icon: 'bi-shield-check', tone: 'tone-accent', title: 'Role-based access', text: 'Patients, doctors and admins each see only what they are allowed to.' },
 ]
 const SHORT = {
   Cardiology: 'Heart and blood vessel care, from checkups to procedures.',
@@ -136,19 +109,13 @@ const SHORT = {
   Orthopedics: 'Bones, joints and sports injuries, surgery to rehab.',
   Pediatrics: 'Healthcare for infants, children and teenagers.',
 }
-const ROLES = {
-  patient: { label: 'Patients', icon: 'bi-person-heart', items: ['Search doctors by name, specialization or free day', 'Book, reschedule or cancel appointments', 'Pay for completed visits by card or UPI', 'See every diagnosis and prescription, export as CSV'] },
-  doctor: { label: 'Doctors', icon: 'bi-clipboard2-pulse', items: ["Today's patients and upcoming visits at a glance", 'Record diagnosis, prescription, notes and next visit', 'Open or close slots for the next 7 days', 'Monthly activity report, in the app and by email'] },
-  admin: { label: 'Admins', icon: 'bi-shield-check', items: ['Add, edit, blacklist or remove doctors and patients', 'Search patients by name, ID or phone', 'Charts of appointments by day and by department', 'Run reminders and monthly reports on demand'] },
-}
 
 export default {
-  components: { SiteFooter, SiteNav, UserAvatar, RolePreview },
+  components: { SiteFooter, SiteNav, UserAvatar },
   setup() {
     const departments = ref([])
     const doctors = ref([])
     const scrolled = ref(false)
-    const role = ref('patient')
     const onScroll = () => { scrolled.value = window.scrollY > 8 }
     onMounted(async () => {
       window.addEventListener('scroll', onScroll, { passive: true })
@@ -163,7 +130,7 @@ export default {
       { l: 'Reminders built in', h: 'Email or Google Chat on visit day.', icon: 'bi-bell' },
     ]
     const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green', 'tone-accent']
-    return { departments, doctors, scrolled, role, stats, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
+    return { departments, doctors, scrolled, stats, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, year: new Date().getFullYear() }
   },
 }
 </script>
