@@ -422,7 +422,7 @@ body.modal-lock { overflow: hidden; }
 .lp-menu-a { display: flex; align-items: center; min-height: 3rem; padding: 0 var(--s1); color: var(--text); font-weight: 500; border-radius: var(--r-control); }
 .lp-menu-a:hover { background: var(--bg-hover); color: var(--text); }
 @media (max-width: 399px) { .lp-nav-row { gap: var(--s1); } .lp-nav .btn-outline-primary { --bs-btn-padding-x: 0.75rem; } }
-.hero { position: relative; display: flex; align-items: center; min-height: min(72vh, 44rem); padding: var(--s8) 0; }
+.hero { position: relative; display: flex; align-items: center; min-height: min(62vh, 40rem); padding: var(--s8) 0 var(--s6); }
 .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
 .hero .lead { color: var(--text-2); font-size: 1.125rem; max-width: 36rem; margin: 0 auto var(--s4); }
 .hero-text { max-width: 52rem; text-align: center; }
