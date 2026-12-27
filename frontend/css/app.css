@@ -367,7 +367,7 @@ body.modal-lock { overflow: hidden; }
 .toast-x.success .bi { color: var(--green); }
 .toast-x.danger .bi { color: var(--red); }
 .toast-enter-from, .toast-leave-to { opacity: 0; transform: translateY(8px); }
-.toast-enter-active, .toast-leave-active { transition: opacity 0.2s, transform 0.2s; }
+.toast-enter-active, .toast-leave-active { transition: opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out); }
 
 /* ---------- appointment rows ---------- */
 .apt-row { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--border); }
