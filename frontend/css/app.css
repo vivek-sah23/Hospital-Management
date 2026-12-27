@@ -413,6 +413,13 @@ body.modal-lock { overflow: hidden; }
 .lp-nav.scrolled { border-bottom-color: var(--border); }
 .lp-nav a.nav-a { color: var(--text-2); font-size: 0.9375rem; font-weight: 500; }
 .lp-nav a.nav-a:hover { color: var(--text); }
+.lp-nav-row { display: flex; align-items: center; gap: var(--s4); height: 4rem; }
+.lp-links { gap: var(--s3); }
+.lp-nav a.nav-a.router-link-exact-active { color: var(--text); }
+.lp-menu { border-top: 1px solid var(--border); background: var(--bg); padding: var(--s1) 0 var(--s2); }
+.lp-menu-a { display: flex; align-items: center; min-height: 3rem; padding: 0 var(--s1); color: var(--text); font-weight: 500; border-radius: var(--r-control); }
+.lp-menu-a:hover { background: var(--bg-hover); color: var(--text); }
+@media (max-width: 399px) { .lp-nav-row { gap: var(--s1); } .lp-nav .btn-outline-primary { --bs-btn-padding-x: 0.75rem; } }
 .hero { position: relative; padding: var(--s10) 0 var(--s8); }
 .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
 .hero .lead { color: var(--text-2); font-size: 1.125rem; max-width: 38rem; margin-inline: auto; }

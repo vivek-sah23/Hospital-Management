@@ -1,18 +1,6 @@
 <template>
   <div>
-    <header class="lp-nav" :class="{ scrolled: scrolled }">
-      <div class="container d-flex align-items-center gap-4" style="height: 3.75rem">
-        <app-logo></app-logo>
-        <nav class="d-none d-md-flex gap-4">
-          <a class="nav-a" href="#features">Features</a><a class="nav-a" href="#roles">For you</a><a class="nav-a" href="#departments">Departments</a>
-        </nav>
-        <div class="ms-auto d-flex align-items-center gap-2">
-          <button class="btn btn-ghost btn-icon" :aria-label="theme.mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="toggleTheme"><i class="bi" :class="theme.mode === 'dark' ? 'bi-sun' : 'bi-moon'"></i></button>
-          <router-link to="/login" class="btn btn-ghost d-none d-sm-inline-flex">Log in</router-link>
-          <router-link to="/register" class="btn btn-secondary">Get started</router-link>
-        </div>
-      </div>
-    </header>
+    <site-nav></site-nav>
 
     <section class="hero">
       <div class="container position-relative text-center">
@@ -129,7 +117,7 @@
 
 <script>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import AppLogo from '../../components/AppLogo.vue'
+import SiteNav from '../../components/landing/SiteNav.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import RolePreview from '../../components/landing/RolePreview.vue'
 import { api } from '../../lib/api.js'
@@ -159,7 +147,7 @@ const ROLES = {
 }
 
 export default {
-  components: { AppLogo, UserAvatar, RolePreview },
+  components: { SiteNav, UserAvatar, RolePreview },
   setup() {
     const departments = ref([])
     const scrolled = ref(false)

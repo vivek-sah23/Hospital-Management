@@ -14,7 +14,8 @@ export const navState = reactive({ pending: false })
 let navTimer
 export const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: (to, from, saved) => saved || { top: 0 },
+  // Links like /#departments scroll to that section, below the sticky top bar.
+  scrollBehavior: (to, from, saved) => saved || (to.hash ? { el: to.hash, top: 72, behavior: 'smooth' } : { top: 0 }),
   routes: [
     { path: '/', component: Landing, meta: { guest: true } },
     { path: '/login', component: Login, meta: { guest: true } },
