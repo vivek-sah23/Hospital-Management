@@ -83,7 +83,7 @@
 
     <section id="departments" class="lp-section pt-0">
       <div class="container">
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
           <div class="col-lg-5" v-reveal>
             <h2 class="lp-h2 mb-3">Specialists for every need</h2>
             <p class="text-2">Compare doctors by experience and fee, and see their free slots for the week.</p>
