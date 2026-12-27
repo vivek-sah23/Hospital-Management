@@ -23,13 +23,15 @@
           <div v-for="(g, i) in groups" :key="g.name" class="panel dept-card" v-reveal="(i % 2) * 80">
             <div class="dept-card-head">
               <span class="feature-ico"><i class="bi" :class="deptIcon(g.name)"></i></span>
-              <div class="min-w-0"><h3>{{ g.name }}</h3><p>{{ SHORT[g.name] || 'Consultation and follow-up care.' }}</p></div>
+              <div class="min-w-0 flex-grow-1"><h3>{{ g.name }}</h3><p>{{ SHORT[g.name] || 'Consultation and follow-up care.' }}</p></div>
+              <span class="dept-count">{{ g.doctors.length }} {{ g.doctors.length === 1 ? 'doctor' : 'doctors' }}</span>
             </div>
             <router-link v-for="d in g.doctors" :key="d.id" to="/register" class="doc-row">
               <user-avatar :name="d.full_name" size="2.5rem"></user-avatar>
               <div class="min-w-0 flex-grow-1">
                 <div class="doc-name">Dr. {{ d.full_name }}</div>
-                <div class="doc-meta">{{ d.specialization }} · {{ d.experience_years }} {{ d.experience_years === 1 ? 'year' : 'years' }} experience</div>
+                <div class="doc-spec">{{ d.specialization }}</div>
+                <div class="doc-meta">{{ d.experience_years }} {{ d.experience_years === 1 ? 'year' : 'years' }} experience</div>
               </div>
               <div class="doc-side">
                 <div class="doc-fee">{{ inr(d.consultation_fee) }}</div>
