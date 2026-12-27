@@ -14,6 +14,7 @@
   --bg-hover: #f1f2ee;
   --surface: #ffffff;
   --sidebar: #ffffff;
+  --topbar: var(--bg);
   --border: #e3e5df;
   --border-strong: #d0d5cd;
   --text: #12201f;
@@ -91,6 +92,7 @@
   --bg-hover: #2e2922;
   --surface: #28231d;
   --sidebar: #2a2119; /* warm brown shell: sidebar and top bar */
+  --topbar: #2a2119;
   --border: #3f382f;
   --border-strong: #554c40;
   --text: #f1e8d6;
@@ -306,7 +308,7 @@ a.list-row:hover { background: var(--bg-hover); color: inherit; }
 .side-link.active .bi { color: var(--accent-text); }
 .side-user { margin-top: auto; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--surface); }
 .main-col { min-width: 0; display: flex; flex-direction: column; }
-.topbar { position: sticky; top: 0; z-index: 1020; height: 3.5rem; display: flex; align-items: center; gap: var(--s1); padding: 0 var(--s3); border-bottom: 1px solid var(--border); background: var(--bg); }
+.topbar { position: sticky; top: 0; z-index: 1020; height: 3.5rem; display: flex; align-items: center; gap: var(--s1); padding: 0 var(--s3); border-bottom: 1px solid var(--border); background: var(--topbar); }
 .topbar .search { position: relative; width: 100%; max-width: 340px; }
 .topbar .search .form-control { background: var(--surface); min-height: var(--control-h); font-size: 0.9375rem; padding-right: 2.5rem; }
 .search-kbd { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); min-width: 1.5rem; text-align: center; font: 600 0.75rem/1 var(--font-body); color: var(--text-2); background: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: 0.25rem; padding: 0.25rem 0.375rem; pointer-events: none; }
