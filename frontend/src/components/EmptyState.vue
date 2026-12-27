@@ -1,5 +1,5 @@
 <template>
-  <div class="empty fade-in">
+  <div class="empty">
     <span class="ico"><i class="bi" :class="icon"></i></span>
     <div class="empty-title">{{ title }}</div>
     <div v-if="text" class="empty-text">{{ text }}</div>
