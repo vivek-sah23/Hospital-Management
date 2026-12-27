@@ -1,0 +1,52 @@
+# MediCare design rules
+
+These rules keep every page consistent. All styles live in `css/app.css`, which starts with the tokens below. Reuse the tokens and shared classes, and don't add one-off colours or sizes.
+
+## Colour
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--bg` | #FAFAF7 | #0E1514 | Page background |
+| `--surface` | #FFFFFF | #151E1D | Cards, menus, modals |
+| `--text` | #12201F | #EEF3F1 | Body text and headings |
+| `--text-3` | #56635F | #9FB0AB | Muted text |
+| `--border` | #E3E5DF | #26322F | Card and table borders |
+| `--accent` | #0F766E | #2DD4BF | Primary actions, links, focus |
+| `--on-accent` | #FFFFFF | #06201D | Text on the primary colour |
+
+- Red (`--red`) is only for errors and destructive actions. Amber (`--amber`) is only for warnings.
+- Status badges keep fixed meanings: green means done or paid, blue means booked, red means cancelled, and gray is neutral.
+- No gradients, gradient text, glows, blurred shapes, background grids or moving strips.
+
+## Type
+
+- Headings use Schibsted Grotesk (`--font-head`) and body text uses Inter (`--font-body`).
+- Body text is 16px. Small text never goes below 13px.
+- Sections don't get small coloured labels above their headings.
+
+## Space and shape
+
+- Spacing comes in multiples of 8px: `--s1` (8px), `--s2` (16px), `--s3` (24px), `--s4` (32px) and up.
+- Buttons and inputs have 8px corners (`--r-control`) and cards have 12px corners (`--r-card`).
+- Depth comes from 1px borders. Shadows are kept for floating layers only: menus, modals and toasts.
+
+## Shared components
+
+| Need | Class |
+| --- | --- |
+| Main action, one per screen | `.btn .btn-primary` |
+| Other actions | `.btn-secondary` (outlined), `.btn-ghost`, `.btn-text` (text link) |
+| Destructive action | `.btn-danger`, `.btn-danger-ghost`, `.menu-item.danger` |
+| Card | `.panel` with `.panel-head`, `.panel-body` and `.panel-foot` |
+| Input | `.form-label` and `.form-control` or `.form-select` |
+| Badge | `.badge-dot` with a `.tone-*` class |
+| Table | `.table` inside `.table-wrap` |
+| Empty state | `<empty-state>`, which renders `.empty` |
+| Loading | `.skeleton` |
+
+## Access
+
+- Every interactive element shows the teal focus outline when reached by keyboard.
+- Controls are 40px high, and 44px on touch screens.
+- Text contrast is at least 4.5:1 in both themes.
+- Motion is short and explains a change. It switches off when the device asks for reduced motion.
