@@ -5,7 +5,7 @@
     <section class="lp-section lp-intro">
       <div class="container">
         <div class="intro-text anim-up">
-          <h1 class="lp-h1">One system for patients, doctors and hospital staff.</h1>
+          <h1 class="lp-h1">One system for patients, doctors and hospital staff</h1>
           <p class="lead text-2 mb-4">Each person signs in to their own dashboard and sees only what their role needs. Doctor and admin accounts are created by the hospital.</p>
           <router-link to="/login" class="btn btn-primary btn-lg">Log in</router-link>
         </div>

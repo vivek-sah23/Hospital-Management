@@ -83,7 +83,7 @@
 
     <section class="closing">
       <div class="container text-center" v-reveal>
-        <h2 class="lp-h2 mb-3">See a specialist this week.</h2>
+        <h2 class="lp-h2 mb-3">See a specialist this week</h2>
         <p class="text-2 mb-4">Create a free account and book in a few minutes. You pay only after your visit.</p>
         <router-link to="/register" class="btn btn-primary btn-lg">Book a visit</router-link>
       </div>
