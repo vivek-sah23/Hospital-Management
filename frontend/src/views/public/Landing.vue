@@ -3,24 +3,15 @@
     <site-nav></site-nav>
 
     <section class="hero">
-      <div class="container position-relative text-center">
-        <h1 class="mb-3 anim-up" style="--i: 0">Hospital care,<br />without the waiting room.</h1>
-        <p class="lead mb-4 anim-up" style="--i: 1">Find the right specialist, pick a morning or evening slot, and keep every diagnosis and prescription in one place. Built for patients, doctors and hospital staff.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-2 anim-up" style="--i: 2">
-          <router-link to="/register" class="btn btn-primary btn-lg">Book your first visit <i class="bi bi-arrow-right"></i></router-link>
-          <router-link to="/login" class="btn btn-text btn-lg">Log in</router-link>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 class="anim-up" style="--i: 0">Book a specialist for this week. Pay after your visit.</h1>
+          <p class="lead anim-up" style="--i: 1">Pick a doctor, choose a morning or evening slot in the next 7 days, and pay the fee only once you have been seen.</p>
+          <router-link to="/register" class="btn btn-primary btn-lg anim-up" style="--i: 2">Book a visit</router-link>
         </div>
+        <div class="anim-up" style="--i: 2"><hero-booking :doctors="doctors"></hero-booking></div>
       </div>
     </section>
-
-    <div class="container">
-      <div class="values" v-reveal>
-        <div v-for="s in stats" :key="s.l" class="value">
-          <i class="bi" :class="s.icon"></i>
-          <div><div class="value-t">{{ s.l }}</div><div class="value-d">{{ s.h }}</div></div>
-        </div>
-      </div>
-    </div>
 
     <section id="features" class="lp-section">
       <div class="container">
@@ -88,13 +79,13 @@
 </template>
 
 <script>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import HeroBooking from '../../components/landing/HeroBooking.vue'
 import SiteFooter from '../../components/landing/SiteFooter.vue'
 import SiteNav from '../../components/landing/SiteNav.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import { api } from '../../lib/api.js'
 import { deptIcon } from '../../lib/format.js'
-import { theme, toggleTheme } from '../../lib/store.js'
 
 const FEATURES = [
   { icon: 'bi-calendar2-check', tone: 'tone-accent', title: 'Book in seconds', text: 'See open morning and evening slots for the next 7 days and book with one click.' },
@@ -111,26 +102,16 @@ const SHORT = {
 }
 
 export default {
-  components: { SiteFooter, SiteNav, UserAvatar },
+  components: { HeroBooking, SiteFooter, SiteNav, UserAvatar },
   setup() {
     const departments = ref([])
     const doctors = ref([])
-    const scrolled = ref(false)
-    const onScroll = () => { scrolled.value = window.scrollY > 8 }
     onMounted(async () => {
-      window.addEventListener('scroll', onScroll, { passive: true })
       try { departments.value = await api.get('/api/departments') } catch { /* the page still works without the API */ }
-      try { doctors.value = await api.get('/api/public/doctors') } catch { /* previews show a placeholder */ }
+      try { doctors.value = await api.get('/api/public/doctors') } catch { /* the booking preview shows a placeholder */ }
     })
-    onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
-    const stats = [
-      { l: 'Book any time', h: 'Online, from any device, day or night.', icon: 'bi-clock' },
-      { l: 'Morning and evening slots', h: 'See the next 7 days at a glance.', icon: 'bi-calendar-week' },
-      { l: 'Private by role', h: 'Everyone sees only what they need.', icon: 'bi-shield-lock' },
-      { l: 'Reminders built in', h: 'Email or Google Chat on visit day.', icon: 'bi-bell' },
-    ]
     const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green', 'tone-accent']
-    return { departments, doctors, scrolled, stats, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, year: new Date().getFullYear() }
+    return { departments, doctors, SHORT, tones, deptIcon, FEATURES }
   },
 }
 </script>

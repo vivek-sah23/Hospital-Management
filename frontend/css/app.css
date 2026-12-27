@@ -420,9 +420,12 @@ body.modal-lock { overflow: hidden; }
 .lp-menu-a { display: flex; align-items: center; min-height: 3rem; padding: 0 var(--s1); color: var(--text); font-weight: 500; border-radius: var(--r-control); }
 .lp-menu-a:hover { background: var(--bg-hover); color: var(--text); }
 @media (max-width: 399px) { .lp-nav-row { gap: var(--s1); } .lp-nav .btn-outline-primary { --bs-btn-padding-x: 0.75rem; } }
-.hero { position: relative; padding: var(--s10) 0 var(--s8); }
+.hero { position: relative; padding: var(--s8) 0; }
 .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
-.hero .lead { color: var(--text-2); font-size: 1.125rem; max-width: 38rem; margin-inline: auto; }
+.hero .lead { color: var(--text-2); font-size: 1.125rem; max-width: 34rem; margin: 0 0 var(--s4); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s6); align-items: center; }
+.hero-text h1 { margin-bottom: var(--s3); }
+@media (max-width: 991px) { .hero-grid { grid-template-columns: 1fr; gap: var(--s5); } .hero { padding-top: var(--s6); } }
 .lp-section { padding: var(--s10) 0; }
 .lp-h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); letter-spacing: -0.025em; font-weight: 700; }
 .lp-h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; margin-bottom: var(--s2); }
