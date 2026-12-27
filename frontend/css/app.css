@@ -75,40 +75,40 @@
 }
 
 [data-bs-theme='dark'] {
-  /* neutral graphite ramp: no tint in the surfaces, colour only where it means something */
-  --bg: #141415;
-  --bg-subtle: #171718;
-  --bg-muted: #232325;
-  --bg-hover: #1e1e20;
-  --surface: #19191b;
-  --sidebar: #0f0f10;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text: #ededed;
-  --text-2: #c2c2c7;
-  --text-3: #8f8f95;
-  /* primary actions and selection are off-white; teal stays for links and icons */
-  --accent: #ededed;
-  --accent-hover: #ffffff;
+  /* warm dark ramp, like ink on dark paper: colour only where it means something */
+  --bg: #14110d;
+  --bg-subtle: #18140f;
+  --bg-muted: #2a241c;
+  --bg-hover: #241f18;
+  --surface: #1f1b15;
+  --sidebar: #110e0b;
+  --border: #3a332a;
+  --border-strong: #4a4237;
+  --text: #f1e8d6;
+  --text-2: #d6cbb6;
+  --text-3: #b6ab98;
+  /* primary actions and selection are cream; teal stays for links and icons */
+  --accent: #f1e8d6;
+  --accent-hover: #fbf5e9;
   --accent-text: #2dd4bf;
-  --accent-soft: rgba(255, 255, 255, 0.06);
-  --on-accent: #141415;
-  --ring: rgba(255, 255, 255, 0.32);
+  --accent-soft: rgba(241, 232, 214, 0.07);
+  --on-accent: #14110d;
+  --ring: rgba(241, 232, 214, 0.35);
   --green: #4cc38a;  --green-bg: rgba(76, 195, 138, 0.12);
   --blue: #93c5fd;   --blue-bg: rgba(147, 197, 253, 0.12);
   --red: #f87171;    --red-bg: rgba(248, 113, 113, 0.12);
   --amber: #fbbf24;  --amber-bg: rgba(251, 191, 36, 0.12);
-  --violet: #c2c2c7; --violet-bg: rgba(255, 255, 255, 0.06);
+  --violet: #d6cbb6; --violet-bg: rgba(241, 232, 214, 0.07);
   --chart-1: #2dd4bf;
-  --chart-2: #52525b;
-  --chart-grid: #232325;
-  --chart-text: #8f8f95;
+  --chart-2: #5b5246;
+  --chart-grid: #2a241c;
+  --chart-text: #b6ab98;
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
   --bs-link-color-rgb: 45, 212, 191;
   --bs-link-hover-color-rgb: 94, 234, 212;
-  --bs-primary-rgb: 237, 237, 237;
+  --bs-primary-rgb: 241, 232, 214;
   color-scheme: dark;
 }
 
