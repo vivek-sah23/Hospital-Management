@@ -53,4 +53,4 @@ These rules keep every page consistent. All styles live in `css/app.css`, which 
 - Every interactive element shows the teal focus outline when reached by keyboard.
 - Controls are 40px high, and 44px on touch screens.
 - Text contrast is at least 4.5:1 in both themes.
-- Motion is short and explains a change. It switches off when the device asks for reduced motion.
+- Motion is short and explains a change: 300ms at most, one ease-out curve, and menus grow out of the button that opened them. It switches off when the device asks for reduced motion.

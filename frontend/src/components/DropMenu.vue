@@ -2,7 +2,7 @@
   <span ref="trigger" class="d-inline-flex" @click.stop="toggle"><slot name="trigger" :open="open"></slot></span>
   <teleport to="body">
     <transition name="menu">
-      <div v-if="open" ref="menu" class="menu" role="menu" :style="{ top: pos.top, left: pos.left, width: width }" @click="close">
+      <div v-if="open" ref="menu" class="menu" role="menu" :style="{ top: pos.top, left: pos.left, width: width, transformOrigin: pos.origin }" @click="close">
         <slot></slot>
       </div>
     </transition>
@@ -20,7 +20,7 @@ export default {
     const open = ref(false)
     const trigger = ref(null)
     const menu = ref(null)
-    const pos = ref({ top: '0px', left: '0px' })
+    const pos = ref({ top: '0px', left: '0px', origin: 'top right' })
 
     function place() {
       if (!trigger.value || !menu.value) return
@@ -30,8 +30,11 @@ export default {
       let left = props.align === 'end' ? r.right - m.width : r.left
       left = Math.min(Math.max(8, left), window.innerWidth - m.width - 8)
       let top = r.bottom + gap
-      if (top + m.height > window.innerHeight - 8) top = Math.max(8, r.top - m.height - gap)
-      pos.value = { top: top + 'px', left: left + 'px' }
+      const above = top + m.height > window.innerHeight - 8
+      if (above) top = Math.max(8, r.top - m.height - gap)
+      // grow out of the button that was clicked
+      const x = Math.min(Math.max(0, r.left + r.width / 2 - left), m.width)
+      pos.value = { top: top + 'px', left: left + 'px', origin: x + 'px ' + (above ? 'bottom' : 'top') }
     }
     function onDoc(e) {
       if (menu.value?.contains(e.target) || trigger.value?.contains(e.target)) return
