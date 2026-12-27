@@ -583,6 +583,17 @@ body.modal-lock { overflow: hidden; }
 .step h3 { font-size: 1.0625rem; margin: var(--s2) 0 var(--s1); }
 .step p { color: var(--text-3); margin: 0; }
 
+/* common questions */
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s5); }
+@media (max-width: 991px) { .faq-wrap { grid-template-columns: 1fr; gap: var(--s3); } }
+.faq { border-top: 1px solid var(--border); }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 3.5rem; padding: var(--s2) 0; font-weight: 600; color: var(--text); cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .bi { color: var(--text-3); transition: transform 0.2s; }
+.faq-item[open] summary .bi { transform: rotate(180deg); }
+.faq-item p { color: var(--text-2); margin: 0 0 var(--s2); max-width: 44rem; }
+
 /* departments and steps */
 .dept-link { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--border); color: inherit; }
 .dept-link:hover { color: inherit; }

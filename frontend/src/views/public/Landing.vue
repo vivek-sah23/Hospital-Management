@@ -67,6 +67,20 @@
       </div>
     </section>
 
+    <section id="questions" class="lp-section pt-0">
+      <div class="container">
+        <div class="faq-wrap">
+          <h2 class="lp-h2" v-reveal>Common questions</h2>
+          <div class="faq">
+            <details v-for="q in FAQ" :key="q.q" class="faq-item">
+              <summary>{{ q.q }}<i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+              <p>{{ q.a }}</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="closing">
       <div class="container text-center" v-reveal>
         <h2 class="lp-h2 mb-3">Your next appointment is<br />a few clicks away.</h2>
@@ -101,6 +115,13 @@ const STEPS = [
   { title: 'Pick a doctor and a slot', text: 'Choose a morning slot (8:00 AM - 12:00 PM) or an evening slot (4:00 PM - 9:00 PM) in the next 7 days.' },
   { title: 'Visit, then pay', text: 'After the visit, pay the fee online by card or UPI. Your diagnosis and prescription are saved to your history.' },
 ]
+// Answers describe only what the app does today.
+const FAQ = [
+  { q: 'When and how do I pay?', a: "You pay after your visit, once the doctor has marked it complete. Pay the consultation fee by card or UPI from your appointments page. Each doctor's fee is shown before you book." },
+  { q: 'Can I reschedule or cancel?', a: 'Yes. While a visit is still booked, you can move it to another open slot or cancel it from your appointments page. The old slot then opens up for other patients.' },
+  { q: 'Will I get a reminder?', a: 'Yes. On the day of your visit, MediCare sends a reminder to your notifications, and by email if you added an email address to your profile.' },
+  { q: 'Who can see my medical records?', a: 'You, the doctors you have booked with, and the hospital admins. A doctor cannot open the records of patients who have not booked with them.' },
+]
 const SHORT = {
   Cardiology: 'Heart and blood vessel care, from checkups to procedures.',
   Neurology: 'Brain, spine and nerve conditions, including epilepsy.',
@@ -122,7 +143,7 @@ export default {
       for (const d of doctors.value) (map[d.department || 'Other'] ||= []).push(d)
       return Object.keys(map).sort().map((name) => ({ name, doctors: map[name] }))
     })
-    return { doctors, groups, STEPS, SHORT, deptIcon, inr, relativeDay, FEATURES }
+    return { doctors, groups, STEPS, FAQ, SHORT, deptIcon, inr, relativeDay, FEATURES }
   },
 }
 </script>
