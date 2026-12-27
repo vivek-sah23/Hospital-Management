@@ -576,6 +576,13 @@ body.modal-lock { overflow: hidden; }
   .doc-side { width: 100%; display: flex; justify-content: space-between; padding-left: 3.5rem; text-align: left; }
 }
 
+/* how it works: three steps in one row */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+@media (max-width: 767px) { .steps { grid-template-columns: 1fr; gap: var(--s2); } }
+.step { padding: var(--s3); border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); }
+.step h3 { font-size: 1.0625rem; margin: var(--s2) 0 var(--s1); }
+.step p { color: var(--text-3); margin: 0; }
+
 /* departments and steps */
 .dept-link { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--border); color: inherit; }
 .dept-link:hover { color: inherit; }

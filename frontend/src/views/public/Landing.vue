@@ -42,6 +42,19 @@
       </div>
     </section>
 
+    <section id="how-it-works" class="lp-section pt-0">
+      <div class="container">
+        <div class="section-head" v-reveal><h2 class="lp-h2">How it works</h2></div>
+        <ol class="steps">
+          <li v-for="(st, i) in STEPS" :key="st.title" class="step" v-reveal="i * 80">
+            <span class="step-num">{{ i + 1 }}</span>
+            <h3>{{ st.title }}</h3>
+            <p>{{ st.text }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section id="features" class="lp-section">
       <div class="container">
         <div class="mb-5" style="max-width: 36rem" v-reveal>
@@ -96,6 +109,11 @@ const FEATURES = [
   { icon: 'bi-arrow-repeat', tone: 'tone-violet', title: 'Reschedule or cancel', text: 'Plans changed? Move or cancel a visit, and the slot opens up for someone else.' },
   { icon: 'bi-journal-medical', tone: 'tone-green', title: 'Full treatment history', text: 'Diagnosis, prescriptions and notes from every visit, in one timeline.', ui: 'med' },
 ]
+const STEPS = [
+  { title: 'Create a free account', text: 'All you need is your name, a username and a password. Age, phone and email are optional.' },
+  { title: 'Pick a doctor and a slot', text: 'Choose a morning slot (8:00 AM - 12:00 PM) or an evening slot (4:00 PM - 9:00 PM) in the next 7 days.' },
+  { title: 'Visit, then pay', text: 'After the visit, pay the fee online by card or UPI. Your diagnosis and prescription are saved to your history.' },
+]
 const SHORT = {
   Cardiology: 'Heart and blood vessel care, from checkups to procedures.',
   Neurology: 'Brain, spine and nerve conditions, including epilepsy.',
@@ -117,7 +135,7 @@ export default {
       for (const d of doctors.value) (map[d.department || 'Other'] ||= []).push(d)
       return Object.keys(map).sort().map((name) => ({ name, doctors: map[name] }))
     })
-    return { doctors, groups, SHORT, deptIcon, inr, relativeDay, FEATURES }
+    return { doctors, groups, STEPS, SHORT, deptIcon, inr, relativeDay, FEATURES }
   },
 }
 </script>
