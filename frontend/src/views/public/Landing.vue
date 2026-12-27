@@ -9,7 +9,7 @@
         <div class="ms-auto d-flex align-items-center gap-2">
           <button class="btn btn-ghost btn-icon" :aria-label="theme.mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="toggleTheme"><i class="bi" :class="theme.mode === 'dark' ? 'bi-sun' : 'bi-moon'"></i></button>
           <router-link to="/login" class="btn btn-ghost d-none d-sm-inline-flex">Log in</router-link>
-          <router-link to="/register" class="btn btn-primary">Get started</router-link>
+          <router-link to="/register" class="btn btn-secondary">Get started</router-link>
         </div>
       </div>
     </header>
@@ -20,7 +20,7 @@
         <p class="lead mb-4 anim-up" style="--i: 1">Find the right specialist, pick a morning or evening slot, and keep every diagnosis and prescription in one place. Built for patients, doctors and hospital staff.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2 anim-up" style="--i: 2">
           <router-link to="/register" class="btn btn-primary btn-lg">Book your first visit <i class="bi bi-arrow-right"></i></router-link>
-          <router-link to="/login" class="btn btn-secondary btn-lg">Log in</router-link>
+          <router-link to="/login" class="btn btn-text btn-lg">Log in</router-link>
         </div>
       </div>
     </section>
@@ -113,7 +113,7 @@
         <p class="text-2 mb-4">Free to sign up. No queues, no phone calls.</p>
         <div class="d-flex flex-wrap gap-2 justify-content-center">
           <router-link to="/register" class="btn btn-primary btn-lg">Get started <i class="bi bi-arrow-right"></i></router-link>
-          <router-link to="/login" class="btn btn-secondary btn-lg">Log in</router-link>
+          <router-link to="/login" class="btn btn-text btn-lg">Log in</router-link>
         </div>
       </div>
     </section>

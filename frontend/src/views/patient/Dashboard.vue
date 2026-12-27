@@ -13,7 +13,7 @@
           <div class="panel-head"><h2>Upcoming appointments</h2><router-link to="/patient/appointments" class="small fw-medium">View all</router-link></div>
           <div v-if="loading && !data" class="p-3"><skeleton height="3rem" :rows="3"></skeleton></div>
           <patient-apt-list v-else :items="data ? data.upcoming : []" empty-title="No upcoming visits" empty-text="Pick a department or search for a doctor." @changed="reload">
-            <template #empty><router-link to="/patient/doctors" class="btn btn-primary btn-sm">Find a doctor</router-link></template>
+            <template #empty><router-link to="/patient/doctors" class="btn btn-secondary btn-sm">Find a doctor</router-link></template>
           </patient-apt-list>
         </section>
       </div>

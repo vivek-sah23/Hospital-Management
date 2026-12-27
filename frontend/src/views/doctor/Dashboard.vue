@@ -11,7 +11,7 @@
           <div v-if="loading && !data" class="p-3"><skeleton height="3rem" :rows="3"></skeleton></div>
           <empty-state v-else-if="!data || !data.upcoming.length" icon="bi-calendar-check" title="No upcoming appointments" text="Open more slots so patients can book you."></empty-state>
           <appointment-row v-for="a in data ? data.upcoming.slice(0, 8) : []" :key="a.id" :apt="a">
-            <router-link :to="'/doctor/appointments/' + a.id" class="btn btn-sm" :class="isToday(a.date) ? 'btn-primary' : 'btn-secondary'">{{ isToday(a.date) ? 'Start visit' : 'Open' }}</router-link>
+            <router-link :to="'/doctor/appointments/' + a.id" class="btn btn-sm" :class="isToday(a.date) ? 'btn-outline-primary' : 'btn-secondary'">{{ isToday(a.date) ? 'Start visit' : 'Open' }}</router-link>
           </appointment-row>
         </section>
       </div>
