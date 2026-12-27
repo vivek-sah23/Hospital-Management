@@ -371,7 +371,7 @@ body.modal-lock { overflow: hidden; }
 .apt-row { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--border); }
 .apt-row:last-child { border-bottom: 0; }
 .apt-date { width: 3rem; flex-shrink: 0; text-align: center; border: 1px solid var(--border); border-radius: var(--r-control); overflow: hidden; background: var(--surface); font-variant-numeric: tabular-nums; }
-.apt-date .m { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.125rem 0; background: var(--bg-muted); color: var(--text-3); }
+.apt-date .m { display: block; font-size: 0.75rem; font-weight: 600; padding: 0.125rem 0; background: var(--bg-muted); color: var(--text-3); }
 .apt-date .d { display: block; font-family: var(--font-head); font-size: 1.125rem; font-weight: 600; padding: 0.125rem 0 0.25rem; color: var(--text); }
 .apt-date.today { border-color: var(--accent); }
 .apt-date.today .m { background: var(--accent); color: var(--on-accent); }
