@@ -1,42 +1,58 @@
 /* =====================================================================
-   MediCare HMS: clean SaaS-style theme on top of Bootstrap 5 (CDN)
+   MediCare HMS design system, on top of Bootstrap 5 (CDN).
    Light and dark colours are CSS variables, switched by data-bs-theme.
+   Rules live in DESIGN.md: one teal primary, borders over shadows,
+   spacing in multiples of 8px, 8px radius for controls, 12px for cards.
    ===================================================================== */
 
 :root,
 [data-bs-theme='light'] {
-  --bg: #f7f8fc;
-  --bg-subtle: #f2f3f9;
-  --bg-muted: #eceef6;
-  --bg-hover: #f1f2f9;
+  /* colour */
+  --bg: #fafaf7;
+  --bg-subtle: #f4f5f1;
+  --bg-muted: #edefea;
+  --bg-hover: #f1f2ee;
   --surface: #ffffff;
   --sidebar: #ffffff;
-  --border: #e4e6f0;
-  --border-strong: #d2d5e3;
-  --text: #0d0f24;
-  --text-2: #484d68;
-  --text-3: #6a6f8a;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-text: #4338ca;
-  --accent-soft: #eef0ff;
-  --accent-2: #8b5cf6;
-  --grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #d946ef 100%);
+  --border: #e3e5df;
+  --border-strong: #d0d5cd;
+  --text: #12201f;
+  --text-2: #364340;
+  --text-3: #56635f;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-text: #0f766e;
+  --accent-soft: #e5f3f0;
   --on-accent: #ffffff;
-  --ring: rgba(79, 70, 229, 0.22);
-  --glow: rgba(99, 102, 241, 0.35);
-  --shadow-sm: 0 1px 2px rgba(16, 18, 48, 0.05), 0 1px 1px rgba(16, 18, 48, 0.03);
-  --shadow-md: 0 6px 16px -4px rgba(16, 18, 48, 0.1), 0 2px 4px -2px rgba(16, 18, 48, 0.05);
-  --shadow-lg: 0 24px 48px -16px rgba(16, 18, 48, 0.25);
-  --green: #15803d;  --green-bg: #e8f7ee;
-  --blue: #1d4ed8;   --blue-bg: #e8effd;
-  --red: #b91c1c;    --red-bg: #fdecec;
-  --amber: #b45309;  --amber-bg: #fdf3e3;
-  --violet: #6d28d9; --violet-bg: #f1ebfd;
-  --chart-1: #6366f1;
-  --chart-2: #22d3ee;
-  --chart-grid: #eceef5;
-  --chart-text: #6a6f8a;
+  --ring: rgba(15, 118, 110, 0.3);
+  --green: #15803d;  --green-bg: #e8f5ec;
+  --blue: #1d4ed8;   --blue-bg: #eaf0fd;
+  --red: #b42318;    --red-bg: #fdeceb;
+  --amber: #a15c07;  --amber-bg: #fdf3e2;
+  --violet: #475569; --violet-bg: #eef1f4;
+  --chart-1: #0f766e;
+  --chart-2: #94a3b8;
+  --chart-grid: #ecede8;
+  --chart-text: #56635f;
+  /* depth: borders do the work, shadows only for floating layers */
+  --shadow-sm: 0 1px 2px rgba(18, 32, 31, 0.04);
+  --shadow-md: 0 4px 12px -4px rgba(18, 32, 31, 0.08);
+  --shadow-lg: 0 16px 32px -12px rgba(18, 32, 31, 0.18);
+
+  /* type */
+  --font-body: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Schibsted Grotesk Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* spacing: multiples of 8px */
+  --s1: 0.5rem;  --s2: 1rem;  --s3: 1.5rem;  --s4: 2rem;
+  --s5: 2.5rem;  --s6: 3rem;  --s8: 4rem;    --s10: 5rem;
+
+  /* shape and size */
+  --r-control: 0.5rem;
+  --r-card: 0.75rem;
+  --r-pill: 999px;
+  --control-h: 2.5rem;
+  --control-h-sm: 2rem;
 
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--text);
@@ -46,71 +62,75 @@
   --bs-tertiary-bg: var(--bg-subtle);
   --bs-link-color: var(--accent-text);
   --bs-link-hover-color: var(--accent-hover);
-  --bs-link-color-rgb: 67, 56, 202;
-  --bs-link-hover-color-rgb: 55, 48, 163;
+  --bs-link-color-rgb: 15, 118, 110;
+  --bs-link-hover-color-rgb: 17, 94, 89;
   --bs-primary: var(--accent);
-  --bs-primary-rgb: 79, 70, 229;
+  --bs-primary-rgb: 15, 118, 110;
   --bs-focus-ring-color: var(--ring);
-  --bs-border-radius: 0.5rem;
-  --bs-border-radius-lg: 0.75rem;
-  --bs-body-font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --bs-body-font-size: 0.9375rem;
+  --bs-border-radius: var(--r-control);
+  --bs-border-radius-lg: var(--r-card);
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.5;
 }
 
 [data-bs-theme='dark'] {
-  --bg: #09090f;
-  --bg-subtle: #0f1018;
-  --bg-muted: #161722;
-  --bg-hover: #161724;
-  --surface: #101119;
-  --sidebar: #0c0d14;
-  --border: #20222f;
-  --border-strong: #2d3042;
-  --text: #f4f4fa;
-  --text-2: #c7c9dd;
-  --text-3: #9296b0;
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
-  --accent-text: #a5b4fc;
-  --accent-soft: rgba(129, 140, 248, 0.14);
-  --accent-2: #c084fc;
-  --grad: linear-gradient(135deg, #818cf8 0%, #a78bfa 55%, #f0abfc 100%);
-  --on-accent: #0b0b1f;
-  --ring: rgba(129, 140, 248, 0.35);
-  --glow: rgba(129, 140, 248, 0.3);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 24px 56px -16px rgba(0, 0, 0, 0.75);
+  --bg: #0e1514;
+  --bg-subtle: #121a19;
+  --bg-muted: #1c2624;
+  --bg-hover: #182120;
+  --surface: #151e1d;
+  --sidebar: #111918;
+  --border: #26322f;
+  --border-strong: #35433f;
+  --text: #eef3f1;
+  --text-2: #cbd6d2;
+  --text-3: #9fb0ab;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-text: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --on-accent: #06201d;
+  --ring: rgba(45, 212, 191, 0.38);
   --green: #4ade80;  --green-bg: rgba(74, 222, 128, 0.12);
-  --blue: #7cb3ff;   --blue-bg: rgba(96, 165, 250, 0.14);
-  --red: #fb8b8b;    --red-bg: rgba(248, 113, 113, 0.13);
-  --amber: #fcc35b;  --amber-bg: rgba(251, 191, 36, 0.13);
-  --violet: #c4b5fd; --violet-bg: rgba(167, 139, 250, 0.14);
-  --chart-1: #818cf8;
-  --chart-2: #22d3ee;
-  --chart-grid: #1d1f2b;
-  --chart-text: #9296b0;
-  --bs-link-color-rgb: 165, 180, 252;
-  --bs-link-hover-color-rgb: 199, 210, 254;
+  --blue: #93c5fd;   --blue-bg: rgba(147, 197, 253, 0.13);
+  --red: #f87171;    --red-bg: rgba(248, 113, 113, 0.13);
+  --amber: #fbbf24;  --amber-bg: rgba(251, 191, 36, 0.13);
+  --violet: #cbd5e1; --violet-bg: rgba(148, 163, 184, 0.14);
+  --chart-1: #2dd4bf;
+  --chart-2: #64748b;
+  --chart-grid: #222d2b;
+  --chart-text: #9fb0ab;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+  --bs-link-color-rgb: 45, 212, 191;
+  --bs-link-hover-color-rgb: 94, 234, 212;
+  --bs-primary-rgb: 45, 212, 191;
   color-scheme: dark;
 }
 
+/* temporary aliases for older rules, removed once the landing page is restyled */
+:root { --grad: var(--accent); --glow: transparent; --accent-2: var(--accent); }
+
 /* ---------- base ---------- */
 html, body { background: var(--bg); }
-body { font-feature-settings: 'cv11', 'ss01'; -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; }
+body { font-feature-settings: 'cv11', 'ss01'; -webkit-font-smoothing: antialiased; }
 a { text-decoration: none; }
-h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--text); letter-spacing: -0.02em; font-weight: 650; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-family: var(--font-head); color: var(--text); letter-spacing: -0.02em; font-weight: 700; }
 .text-secondary, .text-muted { color: var(--text-3) !important; }
 .text-2 { color: var(--text-2) !important; }
 .text-strong { color: var(--text) !important; }
 .text-accent { color: var(--accent-text) !important; }
 .min-w-0, .d-grid > * { min-width: 0; }
 .num { font-variant-numeric: tabular-nums; }
-.small, small { font-size: 0.8125rem; }
-.xsmall { font-size: 0.75rem; }
+.small, small { font-size: 0.875rem; }
+.xsmall { font-size: 0.8125rem; }
 .boot { min-height: 100vh; display: grid; place-items: center; }
 ::selection { background: var(--accent-soft); }
 [v-cloak] { display: none; }
+/* one visible focus style for everything you can tab to */
+:where(a, button, [role='button'], [tabindex], summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-control); }
 
 /* ---------- buttons ---------- */
 .btn { --bs-btn-font-weight: 500; --bs-btn-font-size: 0.875rem; --bs-btn-padding-y: 0.45rem; --bs-btn-padding-x: 0.85rem; --bs-btn-border-radius: 0.5rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; white-space: nowrap; transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s; }
