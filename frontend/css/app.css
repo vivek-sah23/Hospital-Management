@@ -58,6 +58,11 @@
   --control-h: 2.5rem;
   --control-h-sm: 2rem;
 
+  /* motion: one strong ease-out for entering and leaving, one ease-in-out for moving */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--text);
   --bs-emphasis-color: var(--text);
