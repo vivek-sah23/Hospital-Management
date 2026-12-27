@@ -76,14 +76,14 @@
 
 [data-bs-theme='dark'] {
   /* warm dark ramp, like ink on dark paper: colour only where it means something */
-  --bg: #14110d;
-  --bg-subtle: #18140f;
-  --bg-muted: #2a241c;
-  --bg-hover: #241f18;
-  --surface: #1f1b15;
-  --sidebar: #110e0b;
-  --border: #3a332a;
-  --border-strong: #4a4237;
+  --bg: #1c1915;
+  --bg-subtle: #211d18;
+  --bg-muted: #353027;
+  --bg-hover: #2e2922;
+  --surface: #28231d;
+  --sidebar: #191612;
+  --border: #3f382f;
+  --border-strong: #554c40;
   --text: #f1e8d6;
   --text-2: #d6cbb6;
   --text-3: #b6ab98;
@@ -92,7 +92,7 @@
   --accent-hover: #fbf5e9;
   --accent-text: #2dd4bf;
   --accent-soft: rgba(241, 232, 214, 0.07);
-  --on-accent: #14110d;
+  --on-accent: #1c1915;
   --ring: rgba(241, 232, 214, 0.35);
   --green: #4cc38a;  --green-bg: rgba(76, 195, 138, 0.12);
   --blue: #93c5fd;   --blue-bg: rgba(147, 197, 253, 0.12);
@@ -101,7 +101,7 @@
   --violet: #d6cbb6; --violet-bg: rgba(241, 232, 214, 0.07);
   --chart-1: #2dd4bf;
   --chart-2: #5b5246;
-  --chart-grid: #2a241c;
+  --chart-grid: #353027;
   --chart-text: #b6ab98;
   --shadow-sm: none;
   --shadow-md: none;
