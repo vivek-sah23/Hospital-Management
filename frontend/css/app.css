@@ -502,18 +502,6 @@ body.modal-lock { overflow: hidden; }
 .closing { padding: var(--s10) 0 var(--s8); border-top: 1px solid var(--border); }
 .closing .lp-h2 { font-size: clamp(2rem, 4.5vw, 2.75rem); }
 footer.lp-foot { border-top: 1px solid var(--border); text-align: center; }
-.pill { display: inline-flex; align-items: center; gap: var(--s1); padding: 0.25rem 0.75rem 0.25rem 0.25rem; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); font-size: 0.875rem; color: var(--text-2); }
-.pill .tag { background: var(--accent-soft); color: var(--accent-text); border-radius: var(--r-pill); padding: 0 0.5rem; font-weight: 600; font-size: 0.75rem; }
-.pill-word { display: inline-block; margin-left: 0.25rem; color: var(--text); font-weight: 600; }
-.word-enter-active, .word-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
-.word-enter-from { opacity: 0; transform: translateY(8px); }
-.word-leave-to { opacity: 0; transform: translateY(-8px); }
-.eyebrow { color: var(--accent-text); font-weight: 600; font-size: 0.875rem; margin-bottom: var(--s1); }
-.marquee { margin: var(--s6) auto 0; max-width: 960px; overflow: hidden; }
-.marquee-track { display: flex; gap: var(--s5); width: max-content; animation: marquee 40s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(calc(-50% - 1.25rem)); } }
-.strip-item { display: inline-flex; align-items: center; gap: var(--s1); font-size: 0.9375rem; font-weight: 500; color: var(--text-3); white-space: nowrap; }
 
 /* =====================================================================
    Motion: short, quiet, and only where it explains a change.

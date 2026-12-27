@@ -16,17 +16,11 @@
 
     <section class="hero">
       <div class="container position-relative text-center">
-        <span class="pill anim-up" style="--i: 0"><span class="tag">Live</span>Now booking<transition name="word" mode="out-in"><b :key="word" class="pill-word">{{ word }}</b></transition></span>
-        <h1 class="mt-4 mb-3 anim-up" style="--i: 1">Hospital care,<br />without the waiting room.</h1>
-        <p class="lead mb-4 anim-up" style="--i: 2">Find the right specialist, pick a morning or evening slot, and keep every diagnosis and prescription in one place. Built for patients, doctors and hospital staff.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-2 anim-up" style="--i: 3">
+        <h1 class="mb-3 anim-up" style="--i: 0">Hospital care,<br />without the waiting room.</h1>
+        <p class="lead mb-4 anim-up" style="--i: 1">Find the right specialist, pick a morning or evening slot, and keep every diagnosis and prescription in one place. Built for patients, doctors and hospital staff.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2 anim-up" style="--i: 2">
           <router-link to="/register" class="btn btn-primary btn-lg">Book your first visit <i class="bi bi-arrow-right"></i></router-link>
           <router-link to="/login" class="btn btn-secondary btn-lg">Log in</router-link>
-        </div>
-        <div class="marquee anim-up" style="--i: 4" aria-hidden="true">
-          <div class="marquee-track">
-            <span v-for="(c, i) in [...CHIPS, ...CHIPS]" :key="i" class="strip-item"><i class="bi" :class="c.icon"></i>{{ c.label }}</span>
-          </div>
         </div>
       </div>
     </section>
@@ -43,7 +37,6 @@
     <section id="features" class="lp-section">
       <div class="container">
         <div class="mb-5" style="max-width: 36rem" v-reveal>
-          <div class="eyebrow">Features</div>
           <h2 class="lp-h2">Everything a small hospital needs</h2>
           <p class="text-2 mb-0">From the first booking to the follow-up visit, every step is online.</p>
         </div>
@@ -69,7 +62,6 @@
       <div class="container lp-narrow">
         <div class="roles-grid">
           <div v-reveal>
-            <div class="eyebrow">One system, three roles</div>
             <h2 class="lp-h2 mb-3">Made for everyone in the hospital</h2>
             <p class="text-2">Each person gets their own dashboard with only what they need.</p>
             <div class="role-tabs mt-4"><div class="segmented">
@@ -93,7 +85,6 @@
       <div class="container">
         <div class="row g-5">
           <div class="col-lg-5" v-reveal>
-            <div class="eyebrow">Departments</div>
             <h2 class="lp-h2 mb-3">Specialists for every need</h2>
             <p class="text-2">Compare doctors by experience and fee, and see their free slots for the week.</p>
             <div class="d-grid gap-3 mt-4">
@@ -161,13 +152,6 @@ const SHORT = {
   Orthopedics: 'Bones, joints and sports injuries, surgery to rehab.',
   Pediatrics: 'Healthcare for infants, children and teenagers.',
 }
-const CHIPS = [
-  { icon: 'bi-calendar2-check', label: 'Online booking' }, { icon: 'bi-bell', label: 'Daily reminders' },
-  { icon: 'bi-capsule', label: 'Digital prescriptions' }, { icon: 'bi-arrow-repeat', label: 'Easy rescheduling' },
-  { icon: 'bi-credit-card', label: 'Card and UPI payments' }, { icon: 'bi-filetype-csv', label: 'CSV export' },
-  { icon: 'bi-bar-chart-line', label: 'Live charts' }, { icon: 'bi-shield-check', label: 'Role-based access' },
-  { icon: 'bi-phone', label: 'Works on mobile' }, { icon: 'bi-moon-stars', label: 'Dark mode' },
-]
 const ROLES = {
   patient: { label: 'Patients', icon: 'bi-person-heart', items: ['Search doctors by name, specialization or free day', 'Book, reschedule or cancel appointments', 'Pay for completed visits by card or UPI (demo)', 'See every diagnosis and prescription, export as CSV'] },
   doctor: { label: 'Doctors', icon: 'bi-clipboard2-pulse', items: ["Today's patients and upcoming visits at a glance", 'Record diagnosis, prescription, notes and next visit', 'Open or close slots for the next 7 days', 'Monthly activity report, in the app and by email'] },
@@ -192,14 +176,8 @@ export default {
       { l: 'Private by role', h: 'Everyone sees only what they need.', icon: 'bi-shield-lock' },
       { l: 'Reminders built in', h: 'Email or Google Chat on visit day.', icon: 'bi-bell' },
     ]
-    // rotating word in the hero pill
-    const WORDS = ['Cardiology', 'Neurology', 'Oncology', 'Orthopedics', 'Pediatrics']
-    const word = ref(WORDS[0])
-    let wi = 0, wordTimer
-    onMounted(() => { wordTimer = setInterval(() => { wi = (wi + 1) % WORDS.length; word.value = WORDS[wi] }, 2200) })
-    onBeforeUnmount(() => clearInterval(wordTimer))
     const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green', 'tone-accent']
-    return { departments, scrolled, role, stats, word, CHIPS, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
+    return { departments, scrolled, role, stats, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
   },
 }
 </script>
