@@ -55,25 +55,13 @@
       </div>
     </section>
 
-    <section id="features" class="lp-section">
+    <section id="features" class="lp-section pt-0">
       <div class="container">
-        <div class="mb-5" style="max-width: 36rem" v-reveal>
-          <h2 class="lp-h2">Everything a small hospital needs</h2>
-          <p class="text-2 mb-0">From the first booking to the follow-up visit, every step is online.</p>
-        </div>
-        <div class="bento">
-          <div v-for="(f, i) in FEATURES" :key="f.title" class="tile" :class="f.wide ? 'wide' : ''" v-reveal="(i % 3) * 90">
-            <span class="ico" :class="f.tone"><i class="bi" :class="f.icon"></i></span>
-            <h3>{{ f.title }}</h3>
-            <p>{{ f.text }}</p>
-            <div v-if="f.ui === 'toast'" class="tile-ui">
-              <div class="mini-toast"><i class="bi bi-bell-fill"></i><div><b>Reminder: visit today</b><span>Dr. Priya Nair · 4:00 PM - 9:00 PM</span></div></div>
-              <div class="mini-toast later"><i class="bi bi-chat-dots-fill"></i><div><b>Sent to Google Chat</b><span>6 patients reminded at 8:00 AM</span></div></div>
-            </div>
-            <div v-else-if="f.ui === 'chart'" class="tile-ui tile-chart">
-              <div v-for="(v, j) in [3, 5, 2, 6, 4, 7, 5, 8, 6, 9]" :key="j" class="mini-bar" :class="{ up: j > 6 }" :style="{ height: v * 10 + '%', animationDelay: j * 50 + 'ms' }"></div>
-            </div>
-            <div v-else-if="f.ui === 'med'" class="tile-ui"><span class="med-tag"><i class="bi bi-capsule"></i>Aspirin 75 mg · Daily</span></div>
+        <div class="section-head" v-reveal><h2 class="lp-h2">Made for patients</h2></div>
+        <div class="feature-grid">
+          <div v-for="(f, i) in FEATURES" :key="f.title" class="feature" v-reveal="i * 80">
+            <span class="feature-ico"><i class="bi" :class="f.icon"></i></span>
+            <div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>
           </div>
         </div>
       </div>
@@ -104,10 +92,9 @@ import { api } from '../../lib/api.js'
 import { deptIcon, inr, relativeDay } from '../../lib/format.js'
 
 const FEATURES = [
-  { icon: 'bi-calendar2-check', tone: 'tone-accent', title: 'Book in seconds', text: 'See open morning and evening slots for the next 7 days and book with one click.' },
-  { icon: 'bi-bell', tone: 'tone-amber', title: 'Daily reminders', text: 'Patients get a reminder by email or Google Chat on the day of their visit.', wide: true, ui: 'toast' },
-  { icon: 'bi-arrow-repeat', tone: 'tone-violet', title: 'Reschedule or cancel', text: 'Plans changed? Move or cancel a visit, and the slot opens up for someone else.' },
-  { icon: 'bi-journal-medical', tone: 'tone-green', title: 'Full treatment history', text: 'Diagnosis, prescriptions and notes from every visit, in one timeline.', ui: 'med' },
+  { icon: 'bi-calendar2-check', title: 'Easy booking', text: 'See every open slot for the next 7 days and book in a few taps. Plans changed? Reschedule or cancel from your appointments.' },
+  { icon: 'bi-bell', title: 'Visit reminders', text: 'On the day of your visit you get a reminder in your notifications, and by email if your profile has one.' },
+  { icon: 'bi-journal-medical', title: 'Treatment history', text: 'Every diagnosis, prescription and doctor\'s note in one timeline, which you can download as a CSV file.' },
 ]
 const STEPS = [
   { title: 'Create a free account', text: 'All you need is your name, a username and a password. Age, phone and email are optional.' },
