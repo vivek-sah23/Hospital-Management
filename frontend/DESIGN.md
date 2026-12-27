@@ -23,7 +23,7 @@ These rules keep every page consistent. All styles live in `css/app.css`, which 
 
 ## Type
 
-- Headings use Schibsted Grotesk (`--font-head`) and body text uses Inter (`--font-body`).
+- Headings use Bricolage Grotesque (`--font-head`) and body text uses Inter (`--font-body`).
 - Body text is 16px. Small text never goes below 13px.
 - Sections don't get small coloured labels above their headings.
 
