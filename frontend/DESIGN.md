@@ -6,13 +6,16 @@ These rules keep every page consistent. All styles live in `css/app.css`, which 
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--bg` | #FAFAF7 | #0E1514 | Page background |
-| `--surface` | #FFFFFF | #151E1D | Cards, menus, modals |
-| `--text` | #12201F | #EEF3F1 | Body text and headings |
-| `--text-3` | #56635F | #9FB0AB | Muted text |
-| `--border` | #E3E5DF | #26322F | Card and table borders |
-| `--accent` | #0F766E | #2DD4BF | Primary actions, links, focus |
-| `--on-accent` | #FFFFFF | #06201D | Text on the primary colour |
+| `--bg` | #FAFAF7 | #141415 | Page background |
+| `--surface` | #FFFFFF | #19191B | Cards, menus, modals |
+| `--text` | #12201F | #EDEDED | Body text and headings |
+| `--text-3` | #56635F | #8F8F95 | Muted text |
+| `--border` | #E3E5DF | white at 8% | Card and table borders |
+| `--accent` | #0F766E | #EDEDED | Primary buttons, selection, focus |
+| `--on-accent` | #FFFFFF | #141415 | Text on the primary colour |
+| `--accent-text` | #0F766E | #2DD4BF | Links and icons |
+
+- Dark mode uses a neutral graphite ramp with no tint in the surfaces. Its primary buttons are off-white with dark text, and teal is kept for links, icons and charts.
 
 - Red (`--red`) is only for errors and destructive actions. Amber (`--amber`) is only for warnings.
 - Status badges keep fixed meanings: green means done or paid, blue means booked, red means cancelled, and gray is neutral.
