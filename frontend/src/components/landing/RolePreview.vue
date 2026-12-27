@@ -1,77 +1,83 @@
 <template>
   <div class="mini">
-    <!-- Patient: 7-day slot picker -->
+    <!-- Patient: a real doctor's open slots this week -->
     <div v-if="role === 'patient'">
-      <div class="mini-head">
-        <span class="mini-avatar">AM</span>
-        <div class="min-w-0"><div class="mini-title">Dr. Aarav Mehta</div><div class="mini-sub">Interventional Cardiologist · ₹800</div></div>
-        <span class="badge-dot tone-green ms-auto">11 open slots</span>
-      </div>
-      <div class="mini-slots">
-        <div></div>
-        <div v-for="d in days" :key="d.d" class="mini-day"><b>{{ d.d }}</b><span>{{ d.n }}</span></div>
-        <template v-for="row in slots" :key="row.label">
-          <div class="mini-slot-label">{{ row.label }}</div>
-          <button v-for="(s, i) in row.cells" :key="i" type="button" class="mini-slot" :class="[s, { picked: picked === row.label + i }]" :disabled="s !== 'open'" @click="picked = row.label + i">
-            {{ s === 'booked' ? 'Booked' : s === 'off' ? '–' : picked === row.label + i ? 'Selected' : 'Open' }}
-          </button>
-        </template>
-      </div>
-      <div class="mini-foot">
-        <span class="xsmall text-secondary">{{ picked ? 'Slot selected. Ready to book.' : 'Pick an open slot.' }}</span>
-        <span class="mini-btn" :class="{ on: picked }">Confirm booking</span>
-      </div>
+      <template v-if="doctor">
+        <div class="mini-head">
+          <user-avatar :name="doctor.full_name" size="2.5rem"></user-avatar>
+          <div class="min-w-0"><div class="mini-title">Dr. {{ doctor.full_name }}</div><div class="mini-sub">{{ doctor.specialization }} · {{ inr(doctor.consultation_fee) }}</div></div>
+          <span class="badge-dot ms-auto" :class="openCount ? 'tone-green' : 'tone-gray'">{{ openCount }} open {{ openCount === 1 ? 'slot' : 'slots' }}</span>
+        </div>
+        <div class="mini-slots">
+          <div></div>
+          <div v-for="d in days" :key="d.date" class="mini-day"><b>{{ d.weekday }}</b><span>{{ dayNum(d.date) }}</span></div>
+          <template v-for="key in ['morning', 'evening']" :key="key">
+            <div class="mini-slot-label">{{ key === 'morning' ? 'Morning' : 'Evening' }}</div>
+            <button v-for="d in days" :key="d.date + key" type="button" class="mini-slot" :class="[cls(d[key]), { picked: picked === d.date + key }]" :disabled="d[key] !== 'available'" @click="picked = d.date + key">
+              {{ d[key] === 'booked' ? 'Booked' : d[key] !== 'available' ? '–' : picked === d.date + key ? 'Selected' : 'Open' }}
+            </button>
+          </template>
+        </div>
+        <div class="mini-foot">
+          <span class="xsmall text-secondary">{{ picked ? 'Slot selected. Ready to book.' : 'Pick an open slot.' }}</span>
+          <span class="mini-btn" :class="{ on: picked }">Confirm booking</span>
+        </div>
+      </template>
+      <div v-else class="small text-secondary py-5 text-center">Open slots appear here once the server is running.</div>
     </div>
 
-    <!-- Doctor: completed visit record -->
+    <!-- Doctor: the consultation form a doctor fills in after each visit -->
     <div v-else-if="role === 'doctor'">
       <div class="mini-head">
-        <span class="mini-avatar tone-violet">AV</span>
-        <div class="min-w-0"><div class="mini-title">Ananya Verma</div><div class="mini-sub">Today · Morning (8:00 AM - 12:00 PM)</div></div>
-        <span class="badge-dot tone-green ms-auto">Completed</span>
+        <span class="ico tone-accent"><i class="bi bi-clipboard2-pulse"></i></span>
+        <div class="min-w-0"><div class="mini-title">Consultation record</div><div class="mini-sub">Saved to the patient's history when the visit is completed</div></div>
       </div>
       <div class="mini-kv">
-        <div><span>Diagnosis</span><b>Hypertension, stage 1</b></div>
-        <div><span>Prescription</span><b><span class="med-tag"><i class="bi bi-capsule"></i>Amlodipine 5 mg · Daily</span><span class="med-tag"><i class="bi bi-capsule"></i>Aspirin 75 mg · Daily</span></b></div>
-        <div><span>Notes</span><b>Low-salt diet, walk 30 min a day.</b></div>
-        <div><span>Next visit</span><b class="num">In 4 weeks</b></div>
+        <div v-for="f in ['Diagnosis', 'Prescription', 'Notes', 'Next visit']" :key="f"><span>{{ f }}</span><b class="mini-line"></b></div>
       </div>
     </div>
 
-    <!-- Admin: appointments chart and scheduled jobs -->
+    <!-- Admin: doctors per department, from the live data -->
     <div v-else>
       <div class="mini-head">
-        <div class="min-w-0"><div class="mini-title">Appointments per day</div><div class="mini-sub">Last 7 days and the coming week</div></div>
-        <span class="badge-dot tone-accent ms-auto num">46 total</span>
+        <div class="min-w-0"><div class="mini-title">Doctors by department</div><div class="mini-sub">From the hospital's current staff list</div></div>
+        <span class="badge-dot tone-accent ms-auto num">{{ totalDoctors }} doctors</span>
       </div>
       <div class="mini-chart">
-        <div v-for="(v, i) in bars" :key="i" class="mini-bar" :class="{ up: i >= 7 }" :style="{ height: v * 18 + '%', animationDelay: i * 40 + 'ms' }"></div>
+        <div v-for="d in departments" :key="d.id" class="mini-col">
+          <div class="mini-bar" :style="{ height: (d.doctor_count / maxCount) * 100 + '%' }" :title="d.name + ': ' + d.doctor_count"></div>
+          <span class="mini-col-label">{{ d.name.slice(0, 4) }}</span>
+        </div>
       </div>
       <div class="mini-job">
-        <span class="ico tone-amber"><i class="bi bi-bell"></i></span>
-        <div class="min-w-0 flex-grow-1"><div class="mini-title">Daily reminders</div><div class="mini-sub">Every day at 8:00 AM · email and Google Chat</div></div>
-        <span class="badge-dot tone-green">Ran · 6 sent</span>
+        <span class="ico tone-accent"><i class="bi bi-bell"></i></span>
+        <div class="min-w-0 flex-grow-1"><div class="mini-title">Daily reminders</div><div class="mini-sub">Patients are reminded on the day of their visit</div></div>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import UserAvatar from '../UserAvatar.vue'
+import { inr, parseDate } from '../../lib/format.js'
 
-// Small, static previews of each role's screen for the landing page.
+// Small previews of each role's screen for the For hospitals page, built from real data.
 export default {
   name: 'RolePreview',
-  props: { role: { type: String, required: true } },
-  setup() {
-    const days = [{ d: 'Mon', n: 14 }, { d: 'Tue', n: 15 }, { d: 'Wed', n: 16 }, { d: 'Thu', n: 17 }, { d: 'Fri', n: 18 }]
-    const slots = [
-      { label: 'Morning', cells: ['open', 'booked', 'open', 'off', 'open'] },
-      { label: 'Evening', cells: ['open', 'open', 'booked', 'open', 'open'] },
-    ]
-    const picked = ref('Morning2')
-    const bars = [2, 3, 1, 4, 3, 5, 2, 3, 4, 2, 5, 3, 4, 2]
-    return { days, slots, picked, bars }
+  components: { UserAvatar },
+  props: { role: { type: String, required: true }, doctors: { type: Array, default: () => [] }, departments: { type: Array, default: () => [] } },
+  setup(props) {
+    const doctor = computed(() => [...props.doctors].sort((a, b) => b.free_slots - a.free_slots)[0] || null)
+    const days = computed(() => (doctor.value ? doctor.value.week.slice(0, 5) : []))
+    // the badge counts only the slots shown in the preview
+    const openCount = computed(() => days.value.reduce((n, d) => n + (d.morning === 'available') + (d.evening === 'available'), 0))
+    const picked = ref(null)
+    const cls = (s) => ({ available: 'open', booked: 'booked' })[s] || 'off'
+    const dayNum = (iso) => parseDate(iso).getDate()
+    const totalDoctors = computed(() => props.departments.reduce((n, d) => n + d.doctor_count, 0))
+    const maxCount = computed(() => Math.max(1, ...props.departments.map((d) => d.doctor_count)))
+    return { doctor, days, openCount, picked, cls, dayNum, inr, totalDoctors, maxCount }
   },
 }
 </script>

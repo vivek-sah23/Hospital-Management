@@ -62,7 +62,7 @@
           <div v-reveal="120">
             <div class="preview-card">
               <div class="preview-chrome"><span></span><span></span><span></span><em>{{ ROLES[role].label }} view</em></div>
-              <transition name="swap" mode="out-in"><role-preview :key="role" :role="role"></role-preview></transition>
+              <transition name="swap" mode="out-in"><role-preview :key="role" :role="role" :doctors="doctors" :departments="departments"></role-preview></transition>
             </div>
           </div>
         </div>
@@ -137,7 +137,7 @@ const SHORT = {
   Pediatrics: 'Healthcare for infants, children and teenagers.',
 }
 const ROLES = {
-  patient: { label: 'Patients', icon: 'bi-person-heart', items: ['Search doctors by name, specialization or free day', 'Book, reschedule or cancel appointments', 'Pay for completed visits by card or UPI (demo)', 'See every diagnosis and prescription, export as CSV'] },
+  patient: { label: 'Patients', icon: 'bi-person-heart', items: ['Search doctors by name, specialization or free day', 'Book, reschedule or cancel appointments', 'Pay for completed visits by card or UPI', 'See every diagnosis and prescription, export as CSV'] },
   doctor: { label: 'Doctors', icon: 'bi-clipboard2-pulse', items: ["Today's patients and upcoming visits at a glance", 'Record diagnosis, prescription, notes and next visit', 'Open or close slots for the next 7 days', 'Monthly activity report, in the app and by email'] },
   admin: { label: 'Admins', icon: 'bi-shield-check', items: ['Add, edit, blacklist or remove doctors and patients', 'Search patients by name, ID or phone', 'Charts of appointments by day and by department', 'Run reminders and monthly reports on demand'] },
 }
@@ -146,12 +146,14 @@ export default {
   components: { SiteFooter, SiteNav, UserAvatar, RolePreview },
   setup() {
     const departments = ref([])
+    const doctors = ref([])
     const scrolled = ref(false)
     const role = ref('patient')
     const onScroll = () => { scrolled.value = window.scrollY > 8 }
     onMounted(async () => {
       window.addEventListener('scroll', onScroll, { passive: true })
       try { departments.value = await api.get('/api/departments') } catch { /* the page still works without the API */ }
+      try { doctors.value = await api.get('/api/public/doctors') } catch { /* previews show a placeholder */ }
     })
     onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     const stats = [
@@ -161,7 +163,7 @@ export default {
       { l: 'Reminders built in', h: 'Email or Google Chat on visit day.', icon: 'bi-bell' },
     ]
     const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green', 'tone-accent']
-    return { departments, scrolled, role, stats, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
+    return { departments, doctors, scrolled, role, stats, SHORT, tones, theme, toggleTheme, deptIcon, FEATURES, ROLES, year: new Date().getFullYear() }
   },
 }
 </script>
