@@ -326,8 +326,9 @@ a.list-row:hover { background: var(--bg-hover); color: inherit; }
 .drawer-backdrop { position: fixed; inset: 0; z-index: 1060; background: rgba(6, 18, 17, 0.5); }
 .drawer { width: 272px; height: 100vh; position: relative; }
 .drawer-enter-from, .drawer-leave-to { opacity: 0; }
-.drawer-enter-from .drawer, .drawer-leave-to .drawer { transform: translateX(-16px); }
-.drawer-enter-active, .drawer-leave-active, .drawer-enter-active .drawer, .drawer-leave-active .drawer { transition: opacity 0.2s ease, transform 0.2s ease; }
+.drawer-enter-from .drawer, .drawer-leave-to .drawer { transform: translateX(-100%); }
+.drawer-enter-active, .drawer-enter-active .drawer { transition: opacity 0.3s var(--ease-drawer), transform 0.3s var(--ease-drawer); }
+.drawer-leave-active, .drawer-leave-active .drawer { transition: opacity 0.2s var(--ease-drawer), transform 0.2s var(--ease-drawer); }
 
 /* logo */
 .logo { display: inline-flex; align-items: center; gap: var(--s1); font-family: var(--font-head); font-weight: 600; font-size: 1.0625rem; color: var(--text); letter-spacing: -0.02em; }
