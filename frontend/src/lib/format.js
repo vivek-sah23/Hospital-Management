@@ -13,4 +13,3 @@ export function relativeDay(iso) {
 }
 export const inr = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n ?? 0)
 export const initials = (name = '') => name.replace(/^dr\.?\s+/i, '').split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')
-export const deptIcon = (name) => ({ Cardiology: 'bi-heart-pulse', Neurology: 'bi-lightning-charge', Oncology: 'bi-virus', Orthopedics: 'bi-person-walking', Pediatrics: 'bi-balloon-heart' })[name] ?? 'bi-hospital'

@@ -1,7 +1,7 @@
 <template>
   <div class="stats" :style="{ '--cols': items.length }">
     <div v-for="s in items" :key="s.label" class="stat">
-      <div class="stat-label"><i v-if="s.icon" class="bi" :class="s.icon"></i>{{ s.label }}</div>
+      <div class="stat-label">{{ s.label }}</div>
       <div class="stat-value"><count-up :value="s.value"></count-up></div>
       <div v-if="s.hint" class="stat-hint">{{ s.hint }}</div>
     </div>

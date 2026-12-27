@@ -15,13 +15,13 @@
 </template>
 
 <script>
-import { deptIcon, inr } from '../lib/format.js'
+import { inr } from '../lib/format.js'
 import UserAvatar from './UserAvatar.vue'
 
 // One doctor in a list: a clickable row, not a card.
 export default {
   components: { UserAvatar },
   props: { doctor: { type: Object, required: true } },
-  setup() { return { deptIcon, inr } },
+  setup() { return { inr } },
 }
 </script>

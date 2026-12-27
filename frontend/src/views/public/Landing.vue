@@ -22,7 +22,6 @@
         <div v-if="groups.length" class="dept-grid">
           <div v-for="(g, i) in groups" :key="g.name" class="panel dept-card" v-reveal="(i % 2) * 80">
             <div class="dept-card-head">
-              <span class="feature-ico"><i class="bi" :class="deptIcon(g.name)"></i></span>
               <div class="min-w-0 flex-grow-1"><h3>{{ g.name }}</h3><p>{{ SHORT[g.name] || 'Consultation and follow-up care.' }}</p></div>
               <span class="dept-count">{{ g.doctors.length }} {{ g.doctors.length === 1 ? 'doctor' : 'doctors' }}</span>
             </div>
@@ -101,7 +100,7 @@ import SiteFooter from '../../components/landing/SiteFooter.vue'
 import SiteNav from '../../components/landing/SiteNav.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import { api } from '../../lib/api.js'
-import { deptIcon, inr, relativeDay } from '../../lib/format.js'
+import { inr, relativeDay } from '../../lib/format.js'
 
 const FEATURES = [
   { icon: 'bi-calendar2-check', title: 'Easy booking', text: 'See every open slot for the next 7 days and book in a few taps. Plans changed? Reschedule or cancel from your appointments.' },
@@ -141,7 +140,7 @@ export default {
       for (const d of doctors.value) (map[d.department || 'Other'] ||= []).push(d)
       return Object.keys(map).sort().map((name) => ({ name, doctors: map[name] }))
     })
-    return { doctors, groups, STEPS, FAQ, SHORT, deptIcon, inr, relativeDay, FEATURES }
+    return { doctors, groups, STEPS, FAQ, SHORT, inr, relativeDay, FEATURES }
   },
 }
 </script>

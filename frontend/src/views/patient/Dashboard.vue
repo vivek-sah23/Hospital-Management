@@ -20,8 +20,7 @@
       <div class="col-xl-4">
         <section class="panel h-100">
           <div class="panel-head"><h2>Browse departments</h2></div>
-          <router-link v-for="(d, i) in deps || []" :key="d.id" :to="'/patient/departments/' + d.id" class="list-row">
-            <span class="ico" :class="tones[i % tones.length]"><i class="bi" :class="deptIcon(d.name)"></i></span>
+          <router-link v-for="d in deps || []" :key="d.id" :to="'/patient/departments/' + d.id" class="list-row">
             <span class="flex-grow-1 min-w-0 fw-medium text-strong">{{ d.name }}</span>
             <span class="xsmall text-secondary num">{{ d.doctor_count }}</span><i class="bi bi-chevron-right text-secondary small"></i>
           </router-link>
@@ -42,7 +41,7 @@ import PatientAptList from '../../components/PatientAptList.vue'
 import PageHeader from '../../components/PageHeader.vue'
 import Skeleton from '../../components/SkeletonBlock.vue'
 import StatStrip from '../../components/StatStrip.vue'
-import { deptIcon, relativeDay } from '../../lib/format.js'
+import { relativeDay } from '../../lib/format.js'
 import { auth } from '../../lib/store.js'
 import { useFetch } from '../../lib/useFetch.js'
 
@@ -67,8 +66,7 @@ export default {
       ]
     })
     const firstName = computed(() => auth.user.name.split(' ')[0])
-    const tones = ['tone-red', 'tone-violet', 'tone-blue', 'tone-amber', 'tone-green']
-    return { data, loading, reload, deps, greeting, subtitle, stats, firstName, tones, deptIcon }
+    return { data, loading, reload, deps, greeting, subtitle, stats, firstName }
   },
 }
 </script>

@@ -10,10 +10,10 @@ export default {
   name: 'UserAvatar',
   props: { name: { type: String, required: true }, size: { type: String, default: '2.25rem' } },
   setup(props) {
-    // one calm brand tone for every avatar, in both themes
+    // one quiet neutral tone for every avatar, in both themes
     const style = computed(() => ({
       width: props.size, height: props.size, fontSize: 'calc(' + props.size + ' * 0.38)',
-      color: 'var(--accent-text)', background: 'var(--accent-soft)',
+      color: 'var(--text-2)', background: 'var(--bg-muted)',
     }))
     return { style, text: computed(() => initials(props.name)) }
   },
