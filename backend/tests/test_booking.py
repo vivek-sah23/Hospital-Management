@@ -129,3 +129,6 @@ def test_jobs_run_inline(client, admin, make_doctor, make_patient):
     assert "processed" in client.post("/api/admin/jobs/monthly-reports", headers=admin).json["message"]
     html = client.get("/api/doctor/report", headers=dh).text
     assert "Monthly activity report" in html
+    data = client.get("/api/doctor/report?format=json", headers=dh).json
+    assert [x["label"] for x in data["summary"]] == ["Appointments", "Completed", "Cancelled", "Patients"]
+    assert isinstance(data["appointments"], list) and data["month_label"]

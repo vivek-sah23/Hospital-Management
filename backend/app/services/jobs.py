@@ -105,7 +105,8 @@ def previous_month(ref: date | None = None) -> tuple[date, date]:
     return last.replace(day=1), last
 
 
-def render_monthly_report(db, doctor: DoctorProfile, start: date, end: date) -> str:
+def monthly_report_data(db, doctor: DoctorProfile, start: date, end: date) -> dict:
+    """Numbers and rows for one doctor's month, shared by the email and the in-app report."""
     apts = db.scalars(
         select(Appointment).where(Appointment.doctor_id == doctor.id, Appointment.appointment_date >= start,
                                   Appointment.appointment_date <= end)
@@ -115,8 +116,11 @@ def render_monthly_report(db, doctor: DoctorProfile, start: date, end: date) -> 
     summary = [("Appointments", len(apts)), ("Completed", by_status["completed"]),
                ("Cancelled", by_status["cancelled"]),
                ("Patients", len({a.patient_id for a in apts}))]
-    return _jinja.get_template("monthly_report.html").render(
-        doctor=doctor, appointments=apts, summary=summary, month_label=start.strftime("%B %Y"))
+    return {"doctor": doctor, "appointments": apts, "summary": summary, "month_label": start.strftime("%B %Y")}
+
+
+def render_monthly_report(db, doctor: DoctorProfile, start: date, end: date) -> str:
+    return _jinja.get_template("monthly_report.html").render(**monthly_report_data(db, doctor, start, end))
 
 
 def send_monthly_reports(ref: date | None = None) -> int:

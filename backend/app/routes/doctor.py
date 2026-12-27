@@ -6,7 +6,7 @@ from sqlalchemy import func, or_, select
 from app.core import cache
 from app.models import BOOKED, CANCELLED, COMPLETED, Appointment, PatientProfile, Treatment
 from app.schemas import AppointmentOut, AvailabilityIn, AvailabilityOut, PatientOut, TreatmentIn
-from app.services.jobs import previous_month, render_monthly_report
+from app.services.jobs import monthly_report_data, previous_month, render_monthly_report
 from app.services.scheduling import doctor_week_state, set_doctor_week, today
 from app.web import ApiError, db, get_or_404, my_doctor, out, parse, role_required
 
@@ -121,7 +121,7 @@ def put_availability():
 
 @bp.get("/report")
 def monthly_report():
-    """The same HTML monthly activity report that is emailed on the 1st, viewable in the app."""
+    """The monthly activity report that is emailed on the 1st. ?format=json returns the same data for the app."""
     month = request.args.get("month")
     if month:
         try:
@@ -132,4 +132,11 @@ def monthly_report():
         end = (start.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
     else:
         start, end = previous_month()
+    if request.args.get("format") == "json":
+        r = monthly_report_data(db(), my_doctor(), start, end)
+        return out({"month_label": r["month_label"], "summary": [{"label": k, "value": v} for k, v in r["summary"]],
+                    "appointments": [{"id": a.id, "date": a.appointment_date, "patient": a.patient.full_name,
+                                      "status": a.status, "diagnosis": a.treatment.diagnosis if a.treatment else None,
+                                      "prescription": a.treatment.prescription if a.treatment else None}
+                                     for a in r["appointments"]]})
     return render_monthly_report(db(), my_doctor(), start, end), 200, {"Content-Type": "text/html; charset=utf-8"}
