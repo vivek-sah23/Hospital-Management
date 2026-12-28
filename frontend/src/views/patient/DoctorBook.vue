@@ -27,7 +27,7 @@
                   <template v-if="pick"><i class="bi bi-calendar-check text-accent me-1"></i><b class="text-strong">{{ relativeDay(pick.date) }}, {{ pick.label }}</b> <span class="text-secondary">({{ pick.range }})</span></template>
                   <span v-else class="text-secondary">Select an available slot above.</span>
                 </div>
-                <button type="submit" class="btn btn-primary" :disabled="!pick || busy"><span v-if="busy" class="spinner-border spinner-border-sm"></span>{{ rescheduleId ? 'Confirm new time' : 'Confirm booking' }}</button>
+                <button type="submit" class="btn btn-primary" :disabled="!pick || busy" :aria-busy="busy"><span v-if="busy" class="spinner-border spinner-border-sm" aria-hidden="true"></span>{{ busy ? (rescheduleId ? 'Saving new time…' : 'Booking…') : (rescheduleId ? 'Confirm new time' : 'Confirm booking') }}</button>
               </div>
             </form>
           </section>
