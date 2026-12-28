@@ -49,7 +49,7 @@
 | Doctor | `dr.aarav` | `doctor123` |
 | Patient | `rahul` | `patient123` |
 
-> Hosted on a free plan: the first visit after a quiet spell can take about a minute, and demo data resets on restart.
+> Hosted on PythonAnywhere's free plan with a single worker, so pages can be a little slower when several people use it at once. Data you add is kept.
 
 <div align="center">
   <img src="docs/screenshots/landing-dark.png" alt="MediCare landing page" width="100%"/>
@@ -78,7 +78,7 @@ Also: light mode and a warm dark mode, responsive layout from 375px up, keyboard
 | Frontend | **Vue 3** single-file components (`.vue`) and **Vue Router 4** from a CDN, compiled in the browser by [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader). No npm, no build step |
 | UI | Bootstrap 5, Bootstrap Icons, Chart.js, Inter and Bricolage Grotesque, with a token-based design system in [`frontend/DESIGN.md`](frontend/DESIGN.md) |
 | Database | SQLite |
-| Hosting | Render, Gunicorn |
+| Hosting | PythonAnywhere (WSGI); runs on Gunicorn locally or on any Python host |
 
 ---
 
