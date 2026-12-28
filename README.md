@@ -64,11 +64,12 @@
 
 | Role | Highlights |
 |:---|:---|
+| **Visitor** | Landing page lists every department and doctor with experience, fee and next free slot, read live from the booking system · *For hospitals* page with a preview of each role |
 | **Patient** | Search doctors by name, specialty, department or free day · book, reschedule or cancel a morning or evening slot · pay completed visits (demo card or UPI) · treatment timeline · CSV export |
-| **Doctor** | Today's and upcoming visits · record diagnosis, prescription and notes · set availability for the next 7 days · patient history · monthly activity report |
+| **Doctor** | Today's and upcoming visits · record diagnosis, prescription and notes · set availability for the next 7 days · patient history · monthly report with a visit summary and table, in the app's theme |
 | **Admin** | Live stats and charts · manage, blacklist or remove doctors and patients · global search · cancel appointments · run the reminder and monthly report jobs on demand |
 
-Also: light and dark mode, responsive layout, installable as an app (PWA), and validation in the browser and on the server.
+Also: light mode and a warm dark mode, responsive layout from 375px up, keyboard focus and reduced-motion support, installable as an app (PWA), and validation in the browser and on the server.
 
 ---
 
