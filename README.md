@@ -3,8 +3,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=A5B4FC&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital.">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=4F46E5&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital." alt="MediCare HMS"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=2DD4BF&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital.">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&pause=1200&color=0F766E&center=true&vCenter=true&width=620&height=70&lines=MediCare+HMS;Book.+Treat.+Track.;One+app+for+the+whole+hospital." alt="MediCare HMS"/>
 </picture>
 
 <br/>
@@ -17,9 +17,9 @@
 
 <br/>
 
-[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-818CF8?style=for-the-badge&labelColor=1F1D1B)](https://medicare-health-hub.onrender.com)
+[![Live](https://img.shields.io/badge/Live-MediCare%20HMS-0F766E?style=for-the-badge&labelColor=1F1D1B)](https://medicare-health-hub.onrender.com)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
-[![Flask](https://img.shields.io/badge/Flask-3.1-4F46E5?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
+[![Flask](https://img.shields.io/badge/Flask-3.1-0F766E?style=for-the-badge&logo=flask&logoColor=white&labelColor=1F1D1B)](https://flask.palletsprojects.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5%20CDN-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white&labelColor=1F1D1B)](https://vuejs.org)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white&labelColor=1F1D1B)](https://getbootstrap.com)
 
@@ -37,7 +37,7 @@
 
 ---
 
-## <img src="https://api.iconify.design/lucide/heart-pulse.svg?color=%234F46E5&width=22&height=22" alt=""/> Overview
+## <img src="https://api.iconify.design/lucide/heart-pulse.svg?color=%230F766E&width=22&height=22" alt=""/> Overview
 
 **MediCare HMS** brings a hospital's front desk online. Patients find a doctor and book a slot, doctors record each visit, and admins manage people, schedules and reports from one dashboard.
 
@@ -57,7 +57,7 @@
 
 ---
 
-## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%234F46E5&width=22&height=22" alt=""/> Features
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%230F766E&width=22&height=22" alt=""/> Features
 
 | Role | Highlights |
 |:---|:---|
@@ -69,7 +69,7 @@ Also: light and dark mode, responsive layout, installable as an app (PWA), and v
 
 ---
 
-## <img src="https://api.iconify.design/lucide/layers.svg?color=%234F46E5&width=22&height=22" alt=""/> Tech Stack
+## <img src="https://api.iconify.design/lucide/layers.svg?color=%230F766E&width=22&height=22" alt=""/> Tech Stack
 
 | Layer | Tech |
 |:---|:---|
@@ -81,7 +81,7 @@ Also: light and dark mode, responsive layout, installable as an app (PWA), and v
 
 ---
 
-## <img src="https://api.iconify.design/lucide/image.svg?color=%234F46E5&width=22&height=22" alt=""/> Screenshots
+## <img src="https://api.iconify.design/lucide/image.svg?color=%230F766E&width=22&height=22" alt=""/> Screenshots
 
 | Patient dashboard | Booking a slot |
 |:---:|:---:|
@@ -91,7 +91,7 @@ Also: light and dark mode, responsive layout, installable as an app (PWA), and v
 
 ---
 
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%234F46E5&width=22&height=22" alt=""/> Getting Started
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%230F766E&width=22&height=22" alt=""/> Getting Started
 
 Requires **Python 3.11+**.
 
