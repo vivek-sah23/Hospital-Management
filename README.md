@@ -79,7 +79,7 @@ Also: light mode and a warm dark mode, responsive layout from 375px up, keyboard
 |:---|:---|
 | Backend | **Flask 3**, SQLAlchemy 2, Pydantic 2, JWT auth |
 | Frontend | **Vue 3** single-file components (`.vue`) and **Vue Router 4** from a CDN, compiled in the browser by [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader). No npm, no build step |
-| UI | Bootstrap 5, Bootstrap Icons, Chart.js |
+| UI | Bootstrap 5, Bootstrap Icons, Chart.js, Inter and Bricolage Grotesque, with a token-based design system in [`frontend/DESIGN.md`](frontend/DESIGN.md) |
 | Database | SQLite |
 | Hosting | Render, Gunicorn |
 
@@ -121,7 +121,8 @@ backend/
   tests/        API tests
 frontend/
   index.html    loads Vue, Vue Router, Bootstrap and vue3-sfc-loader from the CDN
-  css/          design system (light and dark)
+  css/          app.css: design tokens and shared classes (light and dark)
+  DESIGN.md     colour, type, spacing and motion rules
   src/          main.js, App.vue, router.js, components/*.vue, views/**/*.vue, lib/
 ```
 
