@@ -388,7 +388,7 @@ body.modal-lock { overflow: hidden; }
 .slot.available { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; }
 .slot.available:hover { border-color: var(--accent); color: var(--accent-text); }
 .slot.booked { border: 1px solid transparent; background: var(--bg-muted); color: var(--text-3); text-decoration: line-through; }
-.slot.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); text-decoration: none; }
+.slot.selected, .slot.selected:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); text-decoration: none; }
 .slot:disabled { cursor: not-allowed; }
 .legend { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 0.25rem; margin-right: var(--s1); vertical-align: -1px; }
 
