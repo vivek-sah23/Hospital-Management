@@ -127,9 +127,14 @@ export default {
     // Load this role's pages in the background, so moving between them is instant.
     function prefetchPages() {
       const role = auth.user && auth.user.role
-      const run = () => router.getRoutes()
-        .filter((r) => role && r.path.startsWith('/' + role) && r.components && typeof r.components.default === 'function')
-        .forEach((r) => Promise.resolve(r.components.default()).catch(() => {}))
+      // One page at a time: on a single-worker host, a burst of file requests would
+      // make the user's own clicks (like booking) wait in line behind them.
+      const run = async () => {
+        const loaders = router.getRoutes()
+          .filter((r) => role && r.path.startsWith('/' + role) && r.components && typeof r.components.default === 'function')
+          .map((r) => r.components.default)
+        for (const load of loaders) { try { await load() } catch (e) { /* page loads on demand instead */ } }
+      }
       if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2000 }); else setTimeout(run, 300)
     }
     const user = computed(() => auth.user)
