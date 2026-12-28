@@ -11,7 +11,7 @@
           <div class="small fw-semibold text-strong"><i class="bi me-1 text-secondary" :class="key === 'morning' ? 'bi-sunrise' : 'bi-sunset'"></i>{{ label(key) }}</div>
           <div class="xsmall text-secondary">{{ range(key) }}</div>
         </div>
-        <button v-for="d in week" :key="d.date + key" type="button" class="slot" :class="cls(d, key)" :disabled="d.slots[key].status !== 'available'" @click="pick(d, key)">{{ text(d, key) }}</button>
+        <button v-for="d in week" :key="d.date + key" type="button" class="slot" :class="cls(d, key)" :disabled="locked || d.slots[key].status !== 'available'" @click="pick(d, key)">{{ text(d, key) }}</button>
       </template>
     </div>
 
@@ -19,7 +19,7 @@
       <div v-for="d in week" :key="d.date">
         <div class="small fw-semibold text-strong mb-2">{{ relativeDay(d.date) }} <span v-if="isNear(d.date)" class="text-secondary fw-normal">· {{ fmtDate(d.date, { day: 'numeric', month: 'short' }) }}</span></div>
         <div class="d-grid gap-2" style="grid-template-columns: 1fr 1fr">
-          <button v-for="key in slotKeys" :key="key" type="button" class="slot text-start px-3" :class="cls(d, key)" :disabled="d.slots[key].status !== 'available'" @click="pick(d, key)">
+          <button v-for="key in slotKeys" :key="key" type="button" class="slot text-start px-3" :class="cls(d, key)" :disabled="locked || d.slots[key].status !== 'available'" @click="pick(d, key)">
             <div>{{ label(key) }}</div>
             <div class="xsmall fw-normal">{{ d.slots[key].status === 'available' ? range(key) : text(d, key) }}</div>
           </button>
@@ -41,7 +41,7 @@
 import { fmtDate, relativeDay } from '../lib/format.js'
 
 export default {
-  props: { week: { type: Array, required: true }, modelValue: Object },
+  props: { week: { type: Array, required: true }, modelValue: Object, locked: Boolean },
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const slotKeys = ['morning', 'evening']

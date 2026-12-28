@@ -16,11 +16,11 @@
         <div class="col-lg-8 order-lg-2">
           <section class="panel">
             <div class="panel-head"><div><h2>{{ rescheduleId ? 'Pick a new time' : 'Choose a time' }}</h2><p class="section-sub">Next 7 days</p></div></div>
-            <div class="panel-body"><slot-picker v-model="pick" :week="data.week"></slot-picker></div>
+            <div class="panel-body"><slot-picker v-model="pick" :week="data.week" :locked="busy"></slot-picker></div>
             <form class="panel-foot" @submit.prevent="confirm">
               <div v-if="!rescheduleId" class="mb-3">
                 <label class="form-label" for="reason">Reason for visit <span class="text-secondary fw-normal">(optional)</span></label>
-                <input id="reason" v-model="reason" maxlength="255" class="form-control" placeholder="e.g. chest pain for two days, follow-up" />
+                <input id="reason" v-model="reason" :disabled="busy" maxlength="255" class="form-control" placeholder="e.g. chest pain for two days, follow-up" />
               </div>
               <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
                 <div class="flex-grow-1 small">
